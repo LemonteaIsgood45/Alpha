@@ -7,4 +7,9 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadSceneAsync("Main");
     }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 }

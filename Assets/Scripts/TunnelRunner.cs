@@ -62,8 +62,6 @@ public class TunnelRunner : MonoBehaviour
 
     private IEnumerator StartSpawningObstacles()
     {
-        yield return new WaitForSeconds(1f);
-
         while (true)
         {
             SpawnObstacles();

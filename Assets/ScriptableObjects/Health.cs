@@ -24,4 +24,10 @@ public class Health : ScriptableObject
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         OnHealthChange?.Invoke(currentHealth, maxHealth);
     }
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        OnHealthChange?.Invoke(currentHealth, maxHealth);
+    }
 }

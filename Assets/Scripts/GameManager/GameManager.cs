@@ -22,5 +22,6 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
+        Time.timeScale = 1f;
     }
 }

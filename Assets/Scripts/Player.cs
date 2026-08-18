@@ -17,9 +17,6 @@ public class Player : MonoBehaviour
     private float roll;
     private float yaw;
 
-    [SerializeField] float invincibleDuration = 3;
-    [SerializeField] float flashInterval = 0.25f;
-
     private Rigidbody rb;
     private PlayerInput playerInput;
     private Vector2 moveValue;
