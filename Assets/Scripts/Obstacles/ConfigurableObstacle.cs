@@ -12,13 +12,11 @@ public class ConfigurableObstacle : MonoBehaviour
 
     ObstacleName obstacleName;
 
-    public void Initialize(int difficulty)
+    public void Initialize(ObstacleName obstacleName)
     {
-        var result =  ObstaclePoolManager.instance.GetObstacleNameByDifficulty(difficulty);
-        obstacleName = result.obstacleName;
         activeBehaviors.Clear();
         //make something to dictate how to multispawn.
-        multiSpawnCount = result.maxMultiSpawnCount;
+        multiSpawnCount = ObstaclePoolManager.instance.GetMaxMultiCountByName(obstacleName);
         loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, 1);
 
         foreach (GameObject obstacle in loadedObstacles)

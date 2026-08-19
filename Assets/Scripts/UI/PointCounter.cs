@@ -5,33 +5,41 @@ public class PointCounter : MonoBehaviour
 {
     [SerializeField] private Health playerHealthData;
     [SerializeField] private TMP_Text scoreText;
-    [SerializeField] private float pointsPerSecond = 100f;
+    [SerializeField] private TMP_Text multiplierText;
     [SerializeField] private int digitCount = 7; 
 
-    private float currentScore;
     private bool isCounting = true;
+
+    private float baseScoreIncreaseRate;
 
     private void OnEnable()
     {
         playerHealthData.OnHealthChange += HandleHealthChange;
+        ScoreManager.instance.onMultiplierChange += HandleMultiplierChange;
     }
 
     private void OnDisable()
     {
         playerHealthData.OnHealthChange -= HandleHealthChange;
+        ScoreManager.instance.onMultiplierChange -= HandleMultiplierChange;
     }
 
     private void Start()
     {
+        baseScoreIncreaseRate = ScoreManager.instance.baseScoreIncreaseRate;
         UpdateScoreDisplay();
     }
 
     private void Update()
     {
+        OnStartCount();
+    }
+
+    public void OnStartCount()
+    {
         if (!isCounting) return;
 
-        currentScore += pointsPerSecond * Time.deltaTime;
-
+        ScoreManager.instance.AddScore(baseScoreIncreaseRate * Time.deltaTime);
         UpdateScoreDisplay();
     }
 
@@ -39,7 +47,7 @@ public class PointCounter : MonoBehaviour
     {
         if (scoreText == null) return;
 
-        int scoreInt = Mathf.FloorToInt(currentScore);
+        int scoreInt = Mathf.FloorToInt(ScoreManager.instance.GetScore());
 
         scoreText.text = scoreInt.ToString("D" + digitCount);
     }
@@ -57,20 +65,13 @@ public class PointCounter : MonoBehaviour
         isCounting = false;
     }
 
-    public void AddPoints(float amount)
-    {
-        currentScore += amount;
-        UpdateScoreDisplay();
-    }
-
     public void SetCounting(bool active)
     {
         isCounting = active;
     }
 
-    public void ResetScore()
+    private void HandleMultiplierChange(float multiplier)
     {
-        currentScore = 0f;
-        UpdateScoreDisplay();
+        multiplierText.text = multiplier.ToString();
     }
 }

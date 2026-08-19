@@ -7,7 +7,11 @@ public class TunnelRunner : MonoBehaviour
 {
     private List<GameObject> tunnels = new();
     private List<GameObject> activeObstacles = new();
+
+    private List<GameObject> activeCoin = new();
     public ObjectPool configurableObstacles;
+
+    public List<ObstacleName> activeObstacleNames;
 
     float speed;
 
@@ -15,10 +19,14 @@ public class TunnelRunner : MonoBehaviour
     float recycleThreshold = -100f;
     float tunnelLength = 99;
 
+    //change this to Queue then add new strategy in run time, must set a timer or something to auto add new strategy
+    List<ISpawnStrategy> iSpawnStrategy = new();
     GameObject LastTunnel;
+    float maxSpawn;
 
     private void Awake()
     {
+        maxSpawn = (GameManager.instance.totalTunnelSectionLoaded - 1) * tunnelLength;
         for (int i = 0; i < GameManager.instance.totalTunnelSectionLoaded; i++)
         {
             GameObject tunnel = GameManager.instance.tunnelPool.GetObject();
@@ -27,13 +35,37 @@ public class TunnelRunner : MonoBehaviour
             tunnel.SetActive(true);
             tunnels.Add(tunnel);
         }
+
+        activeObstacleNames = ObstaclePoolManager.instance.GetRegisteredObstacleName();
         LastTunnel = tunnels[tunnels.Count - 1];
         speed = GameManager.instance.tunnelSpeed;
     }
 
     private void Start()
     {
-        StartCoroutine(StartSpawningObstacles());
+        InitSpawnStrategy();
+        StartCoroutine(ProcessRulePipeline());
+    }
+
+    private IEnumerator ProcessRulePipeline()
+    {
+        while (true)
+        {
+            ISpawnStrategy strategy = iSpawnStrategy[UnityEngine.Random.Range(0, iSpawnStrategy.Count)];
+            Vector3 rotated = new Vector3(0, 0, UnityEngine.Random.Range(0, 360));
+            strategy.ExecuteStrategy(this, new Vector3(0, 0, maxSpawn), rotated);
+            yield return new WaitForSeconds(strategy.durationInSeconds);
+        }
+    }
+
+    private void InitSpawnStrategy()
+    {
+        //iSpawnStrategy.Add(new ObstacleRandomSpawnStrategy(1000, 1));
+
+        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90)));
+        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Rectangle, new Vector3(0, 0, 90)));
+        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Square, new Vector3(0, 0, 90)));
+        iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.triangle, new Vector3(0, 0, 90)));
     }
 
     private void Update()
@@ -60,24 +92,30 @@ public class TunnelRunner : MonoBehaviour
         }
     }
 
-    private IEnumerator StartSpawningObstacles()
+    public void RegisterCoin(GameObject gameObject)
     {
-        while (true)
-        {
-            SpawnObstacles();
-            yield return new WaitForSeconds(1f);
-        }
+        activeCoin.Add(gameObject);
     }
 
-    void SpawnObstacles()
+    public void ObstacleRandomSpawn(Vector3 spawnOrigin, Vector3 rotationOrigin)
     {
-        int difficulty = UnityEngine.Random.Range(1, 4);
-        float maxSpawn = (GameManager.instance.totalTunnelSectionLoaded - 1) * tunnelLength;
-
+        ObstacleName obstacleName = ObstaclePoolManager.instance.OnRandomGetObstacleName();
         GameObject obstacle = configurableObstacles.GetObject();
-        obstacle.transform.position = new Vector3(0, 0, maxSpawn);
+        obstacle.transform.position = spawnOrigin;
+        obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
         obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        script.Initialize(difficulty);
+        script.Initialize(obstacleName);
+        obstacle.SetActive(true);
+        activeObstacles.Add(obstacle);
+    }
+
+    public void ObstacleNameSpawn(ObstacleName obstacleName, Vector3 spawnOrigin, Vector3 rotationOrigin)
+    {
+        GameObject obstacle = configurableObstacles.GetObject();
+        obstacle.transform.position = spawnOrigin;
+        obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
+        obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
+        script.Initialize(obstacleName);
         obstacle.SetActive(true);
         activeObstacles.Add(obstacle);
     }
@@ -91,8 +129,6 @@ public class TunnelRunner : MonoBehaviour
 
     private void RecycleObstacle(GameObject obstacle, int index)
     {
-        obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        script.Destroy();
         obstacle.SetActive(false);
         activeObstacles.RemoveAt(index);
     }
