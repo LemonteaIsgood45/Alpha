@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3508864936312941418}
   - component: {fileID: 3732781346178874041}
-  - component: {fileID: 1570099392318700289}
+  - component: {fileID: 785226177095007282}
   m_Layer: 0
   m_Name: RectangleObstacleContainer
   m_TagString: Untagged
@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinBehavior
   spinSpeed: {x: 0, y: 0, z: 30}
---- !u!114 &1570099392318700289
+--- !u!114 &785226177095007282
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,12 +147,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7908998701918330879}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f19dd227cac24c449a1e643241a8731, type: 3}
+  m_Script: {fileID: 11500000, guid: 65c83aea61993f14c963c82c9a29ee3c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleData
-  obstacleName: 2
-  maxMultiSpawnCount: 1
-  difficulty: 2
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleContainer
+  data: {fileID: 11400000, guid: e5b2856bb2bd8c045948c807fff4d0a3, type: 2}
 --- !u!1 &8570666681045325846
 GameObject:
   m_ObjectHideFlags: 0

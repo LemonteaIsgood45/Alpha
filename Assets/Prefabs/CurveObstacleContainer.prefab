@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4912308923691003143}
   - component: {fileID: 5299117753663657205}
-  - component: {fileID: 1797670688234285702}
+  - component: {fileID: 1401795023690525187}
   m_Layer: 0
   m_Name: CurveObstacleContainer
   m_TagString: Untagged
@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinBehavior
   spinSpeed: {x: 0, y: 0, z: 50}
---- !u!114 &1797670688234285702
+--- !u!114 &1401795023690525187
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,12 +147,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1777998505433327767}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f19dd227cac24c449a1e643241a8731, type: 3}
+  m_Script: {fileID: 11500000, guid: 65c83aea61993f14c963c82c9a29ee3c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleData
-  obstacleName: 3
-  maxMultiSpawnCount: 1
-  difficulty: 4
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleContainer
+  data: {fileID: 11400000, guid: 0dcef22bcf735d04bbf41e360fb290ed, type: 2}
 --- !u!1 &8548655603408666018
 GameObject:
   m_ObjectHideFlags: 0

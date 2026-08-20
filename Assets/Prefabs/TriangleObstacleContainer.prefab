@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6460997706444033231}
   - component: {fileID: 269335259728580616}
-  - component: {fileID: 333949128182953709}
+  - component: {fileID: 599964888456232452}
   m_Layer: 0
   m_Name: TriangleObstacleContainer
   m_TagString: Untagged
@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinBehavior
   spinSpeed: {x: 0, y: 0, z: 40}
---- !u!114 &333949128182953709
+--- !u!114 &599964888456232452
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -57,12 +57,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 405455201984922976}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f19dd227cac24c449a1e643241a8731, type: 3}
+  m_Script: {fileID: 11500000, guid: 65c83aea61993f14c963c82c9a29ee3c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleData
-  obstacleName: 4
-  maxMultiSpawnCount: 1
-  difficulty: 3
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleContainer
+  data: {fileID: 11400000, guid: 17e2415ed5f832849a62b81a4ed201de, type: 2}
 --- !u!1 &2061024465744649353
 GameObject:
   m_ObjectHideFlags: 0
