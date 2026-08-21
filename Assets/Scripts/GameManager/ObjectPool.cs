@@ -34,6 +34,7 @@ public class ObjectPool : MonoBehaviour
         {
             if (createdObjects[index].activeInHierarchy == false)
             {
+                createdObjects[index].SetActive(true);
                 return createdObjects[index];
             }
 

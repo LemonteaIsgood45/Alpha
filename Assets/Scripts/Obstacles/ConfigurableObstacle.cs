@@ -8,14 +8,14 @@ public class ConfigurableObstacle : MonoBehaviour
 
     private List<ObstacleBehavior> activeBehaviors = new List<ObstacleBehavior>();
 
+
     private int multiSpawnCount;
 
     ObstacleName obstacleName;
 
-    public void Initialize(ObstacleName obstacleName)
+    public void Initialize(ObstacleName obstacleName, List<ObstacleBehaviorConfig> obstacleBehaviorConfigs = null)
     {
         activeBehaviors.Clear();
-        //make something to dictate how to multispawn.
         multiSpawnCount = ObstaclePoolManager.instance.GetMaxMultiCountByName(obstacleName);
         loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, 1);
 
@@ -29,13 +29,21 @@ public class ConfigurableObstacle : MonoBehaviour
             var behaviors = obstacle.GetComponents<ObstacleBehavior>();
             foreach (var behavior in behaviors)
             {
-                behavior.OnSpawn();
+                ObstacleBehaviorConfig config = behavior switch
+                {
+                    SpinBehavior => new SpinConfig { SpinSpeed = new Vector3(0, 0, 100), Direction = SpinBehaviorDirection.Clockwise },
+                    OscillatingBehavior => new OscillatingConfig { Speed = 5f, Angle = 2f },
+                    _ => null
+                };
+
+                behavior.OnSpawn(config);
                 activeBehaviors.Add(behavior);
             }
         }
+        SpawnSingleCoinFromPool();
     }
 
-    public void Initialize(ObstacleName obstacleName, int count)
+    public void Initialize(ObstacleName obstacleName, int count, List<ObstacleBehaviorConfig> obstacleBehaviorConfigs = null)
     {
         activeBehaviors.Clear();
     
@@ -70,12 +78,21 @@ public class ConfigurableObstacle : MonoBehaviour
             obstacle.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
 
             var behaviors = obstacle.GetComponents<ObstacleBehavior>();
+
             foreach (var behavior in behaviors)
             {
-                behavior.OnSpawn();
+                ObstacleBehaviorConfig config = behavior switch
+                {
+                    SpinBehavior => new SpinConfig { SpinSpeed = new Vector3(0, 0, 100), Direction = SpinBehaviorDirection.Clockwise },
+                    OscillatingBehavior => new OscillatingConfig { Speed = 5f, Angle = 2f },
+                    _ => null
+                };
+
+                behavior.OnSpawn(config);
                 activeBehaviors.Add(behavior);
             }
         }
+        SpawnSingleCoinFromPool();
     }
 
     private float GetStrategyAngle(ObstacleMultiSpawnStrategyEnum strategy, int index, int currentCount, int maxCount)
@@ -99,6 +116,44 @@ public class ConfigurableObstacle : MonoBehaviour
             default:
                 return 0f;
         }
+    }
+
+    public void SpawnSingleCoinFromPool()
+    {
+        List<Transform> allAvailableSockets = new List<Transform>();
+
+        foreach (Transform child in GetComponentsInChildren<Transform>())
+        {
+            if (child.CompareTag("Socket"))
+            {
+                allAvailableSockets.Add(child);
+            }
+        }
+
+        if (allAvailableSockets.Count == 0)
+        {
+            Debug.LogWarning($"[ConfigurableObstacle] No child tagged 'Socket' was found on {gameObject.name}");
+            return;
+        }
+
+        int randomIndex = Random.Range(0, allAvailableSockets.Count);
+        Transform chosenSocket = allAvailableSockets[randomIndex];
+
+        GameObject coin = CoinPoolManager.instance.GetCoin();
+
+        if(coin == null)
+        {
+            Debug.LogError("[ConfigurableObstacle] CoinPoolManager returned null coin!");
+            return;
+        }
+        ;
+
+        coin.transform.SetParent(chosenSocket);
+        coin.transform.localScale = chosenSocket.localScale;
+        coin.transform.rotation = chosenSocket.rotation;
+        coin.transform.position = chosenSocket.position;
+
+        coin.SetActive(true);
     }
 
     private void Update()

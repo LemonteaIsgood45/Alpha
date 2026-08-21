@@ -6,7 +6,8 @@ public class PointCollectible : Collectible
 
     public override void OnCollect()
     {
-        ScoreManager.instance.AddScore(point);
+        Debug.Log("Player collected a coin");
+        ScoreManager.instance.AddScore(point, ScoreSource.Coin);
         gameObject.SetActive(false);
     }
 

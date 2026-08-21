@@ -2,16 +2,34 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+public enum ScoreSource
+{
+    PassiveDistance,
+    Coin,
+    EnemyKill,
+}
+
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager instance;
 
+    public struct ScoreBreakdown
+    {
+        public float finalScore;
+        public float passiveScore;
+        public float coinScore;
+        public float bonusScore;
+        public float enemyScore;
+
+    }
+
     [SerializeField] public float baseScoreIncreaseRate = 100f;
     // maybe overflow, planning to do crazy stuff
-    private float score = 0;
     private float multiplier = 1f;
 
     public event Action<float> onMultiplierChange;
+
+    ScoreBreakdown sessionScoreBreakdown;
 
     private void Awake()
     {
@@ -21,11 +39,12 @@ public class ScoreManager : MonoBehaviour
             return;
         }
         instance = this;
+        sessionScoreBreakdown = new ScoreBreakdown();
     }
 
     public float GetScore()
     {
-        return score;
+        return sessionScoreBreakdown.finalScore;
     }
 
     public float GetMultiplier()
@@ -33,14 +52,25 @@ public class ScoreManager : MonoBehaviour
         return multiplier;
     }
 
-    public void AddScore(float point)
+    public void AddScore(float point, ScoreSource source)
     {
-        score += (point * multiplier);
+        switch (source)
+        {
+            case ScoreSource.PassiveDistance:
+                sessionScoreBreakdown.passiveScore += point;
+                sessionScoreBreakdown.bonusScore += point * multiplier - point;
+                break;
+            case ScoreSource.Coin:
+                sessionScoreBreakdown.coinScore += point;
+                break;
+                // Add other cases as needed
+        }
+        sessionScoreBreakdown.finalScore += point * multiplier;
     }
 
     public void DeductScore(float point)
     {
-        score -= point;
+        sessionScoreBreakdown.finalScore -= point;
     }
 
     public void SetMultiplier(float multiplier)

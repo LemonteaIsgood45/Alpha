@@ -36,13 +36,13 @@ public class ObstaclePoolManager : MonoBehaviour
                 return;
             }
 
-            if (pool.poolObject.TryGetComponent<ObstacleData>(out var data))
+            if (pool.poolObject.TryGetComponent<ObstacleContainer>(out var script))
             {
                 registeredPools.Add(new PoolDifficultyInfo
                 {
-                    obstacleName = data.obstacleName,
+                    obstacleName = script.data.obstacleName,
                     pool = pool,
-                    maxMultiSpawnCount = data.maxMultiSpawnCount,
+                    maxMultiSpawnCount = script.data.maxMultiSpawnCount,
                 });
             }
             else

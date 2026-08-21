@@ -19,7 +19,13 @@ public class TunnelRunner : MonoBehaviour
     float recycleThreshold = -100f;
     float tunnelLength = 99;
 
-    //change this to Queue then add new strategy in run time, must set a timer or something to auto add new strategy
+    // Use this to change the config
+    private List<ObstacleBehaviorConfig> configs = new List<ObstacleBehaviorConfig>
+    {
+        new SpinConfig { SpinSpeed = new Vector3(0, 0, 180), Direction = SpinBehaviorDirection.Clockwise },
+        new OscillatingConfig { Speed = 3f, Angle = 1.5f }
+    };
+
     List<ISpawnStrategy> iSpawnStrategy = new();
     GameObject LastTunnel;
     float maxSpawn;
@@ -62,10 +68,10 @@ public class TunnelRunner : MonoBehaviour
     {
         //iSpawnStrategy.Add(new ObstacleRandomSpawnStrategy(1000, 1));
 
-        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90)));
+        iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90), 30));
         //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Rectangle, new Vector3(0, 0, 90)));
         //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Square, new Vector3(0, 0, 90)));
-        iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.triangle, new Vector3(0, 0, 90)));
+        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.triangle, new Vector3(0, 0, 90)));
     }
 
     private void Update()
@@ -112,10 +118,12 @@ public class TunnelRunner : MonoBehaviour
     public void ObstacleNameSpawn(ObstacleName obstacleName, Vector3 spawnOrigin, Vector3 rotationOrigin)
     {
         GameObject obstacle = configurableObstacles.GetObject();
+
         obstacle.transform.position = spawnOrigin;
         obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
         obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
         script.Initialize(obstacleName);
+
         obstacle.SetActive(true);
         activeObstacles.Add(obstacle);
     }

@@ -12,6 +12,8 @@ public class PointCounter : MonoBehaviour
 
     private float baseScoreIncreaseRate;
 
+    private string formatString;
+
     private void OnEnable()
     {
         playerHealthData.OnHealthChange += HandleHealthChange;
@@ -26,6 +28,7 @@ public class PointCounter : MonoBehaviour
 
     private void Start()
     {
+        formatString = "D" + digitCount;
         baseScoreIncreaseRate = ScoreManager.instance.baseScoreIncreaseRate;
         UpdateScoreDisplay();
     }
@@ -39,7 +42,7 @@ public class PointCounter : MonoBehaviour
     {
         if (!isCounting) return;
 
-        ScoreManager.instance.AddScore(baseScoreIncreaseRate * Time.deltaTime);
+        ScoreManager.instance.AddScore(baseScoreIncreaseRate * Time.deltaTime, ScoreSource.PassiveDistance);
         UpdateScoreDisplay();
     }
 
@@ -49,7 +52,7 @@ public class PointCounter : MonoBehaviour
 
         int scoreInt = Mathf.FloorToInt(ScoreManager.instance.GetScore());
 
-        scoreText.text = scoreInt.ToString("D" + digitCount);
+        scoreText.text = scoreInt.ToString(formatString);
     }
 
     private void HandleHealthChange(int currentHealth, int maxHealth)
