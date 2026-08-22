@@ -66,9 +66,9 @@ public class TunnelRunner : MonoBehaviour
 
     private void InitSpawnStrategy()
     {
-        //iSpawnStrategy.Add(new ObstacleRandomSpawnStrategy(1000, 1));
+        iSpawnStrategy.Add(new ObstacleRandomSpawnStrategy(1000, 1));
 
-        iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90), 30));
+        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90), 30));
         //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Rectangle, new Vector3(0, 0, 90)));
         //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Square, new Vector3(0, 0, 90)));
         //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.triangle, new Vector3(0, 0, 90)));

@@ -5,6 +5,7 @@ public class DeathMenu : MonoBehaviour
 {
     [SerializeField] private Health playerHealthData;
     [SerializeField] private GameObject deathMenuPanel;
+    [SerializeField] private GameObject scoreSummary;
 
     private void OnEnable()
     {
@@ -23,6 +24,11 @@ public class DeathMenu : MonoBehaviour
         {
             deathMenuPanel.SetActive(false);
         }
+
+        if (scoreSummary != null)
+        {
+            scoreSummary.SetActive(false);
+        }
     }
 
     private void DeadScreenActive(int currentHealth, int maxHealth)
@@ -30,6 +36,7 @@ public class DeathMenu : MonoBehaviour
         if (currentHealth <= 0)
         {
             deathMenuPanel.SetActive(true);
+            scoreSummary.SetActive(true);
             //Remember that this have to have a counter scale Time.timeScale = 1f in GameManager or on the button oke? Refactor this when
             Time.timeScale = 0f;
         }

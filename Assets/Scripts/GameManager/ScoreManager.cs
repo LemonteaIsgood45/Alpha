@@ -96,4 +96,9 @@ public class ScoreManager : MonoBehaviour
         yield return new WaitForSeconds(duration);
         ResetMultiplier();
     }
+
+    public ScoreBreakdown GetScoreBreakdown()
+    {
+        return sessionScoreBreakdown;
+    }
 }

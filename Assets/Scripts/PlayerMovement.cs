@@ -14,7 +14,10 @@ public class PlayerMovement : MonoBehaviour
     private float roll;
     private float yaw;
 
-    private Rigidbody rb;
+    [SerializeField] private float smoothTime = 0.15f;
+    private Vector3 velocitySmoothing;
+
+    protected Rigidbody rb;
     private PlayerInput playerInput;
     private Vector2 moveValue;
 
@@ -75,14 +78,13 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        //Chage linearVelocity to AddForce
-        if (moveValue != Vector2.zero)
-        {
-            rb.linearVelocity = new Vector3(moveValue.x * moveSpeed, moveValue.y * moveSpeed, 0);
-        }
-        else
-        {
-            rb.linearVelocity = Vector3.zero;
-        }
+        Vector3 targetVelocity = new Vector3(moveValue.x * moveSpeed, moveValue.y * moveSpeed, 0f);
+
+        rb.linearVelocity = Vector3.SmoothDamp(
+            rb.linearVelocity,
+            targetVelocity,
+            ref velocitySmoothing,
+            smoothTime
+        );
     }
 }
