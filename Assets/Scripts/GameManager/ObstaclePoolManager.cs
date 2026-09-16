@@ -1,17 +1,18 @@
-using UnityEngine;
-using System.Collections.Generic;
 using NUnit.Framework.Constraints;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
 
 public class ObstaclePoolManager : MonoBehaviour
 {
     public static ObstaclePoolManager instance;
-    private struct PoolDifficultyInfo
+    private struct ObstaclePool
     {
-        public ObstacleName obstacleName;
-        public ObjectPool pool;
-        public int maxMultiSpawnCount;
+        public ObjectPool objectPool;
+        public ObstacleData obstacleData;
     }
-    private List<PoolDifficultyInfo> registeredPools = new List<PoolDifficultyInfo>();
+    private Dictionary<ObstacleName, ObstaclePool> _pools = new();
+    private List<ObstacleName> _registeredObstacleName = new();
 
     private void Awake()
     {
@@ -23,10 +24,7 @@ public class ObstaclePoolManager : MonoBehaviour
         }
 
         instance = this;
-    }
 
-    private void Start()
-    {
         ObjectPool[] pools = GetComponents<ObjectPool>();
 
         foreach (ObjectPool pool in pools)
@@ -38,33 +36,31 @@ public class ObstaclePoolManager : MonoBehaviour
 
             if (pool.poolObject.TryGetComponent<ObstacleContainer>(out var script))
             {
-                registeredPools.Add(new PoolDifficultyInfo
-                {
-                    obstacleName = script.data.obstacleName,
-                    pool = pool,
-                    maxMultiSpawnCount = script.data.maxMultiSpawnCount,
-                });
+                _pools.Add(script.data.obstacleName, new ObstaclePool { objectPool = pool, obstacleData = script.data });
+                _registeredObstacleName.Add(script.data.obstacleName);
             }
             else
             {
                 Debug.LogWarning($"Prefab '{pool.poolObject.name}' in ObjectPool is missing ObstacleData component!");
             }
+
         }
     }
 
     public List<GameObject> GetObstaclesByName(ObstacleName obstacleName, int count)
     {
         List<GameObject> obstacles = new List<GameObject>();
-        foreach (var info in registeredPools)
+
+        if (_pools.TryGetValue(obstacleName, out var pool))
         {
-            if (obstacleName == info.obstacleName)
+            for (int i = 0; i < count; i++)
             {
-                for (int i = 0; i < count; i++)
-                {
-                    obstacles.Add(info.pool.GetObject());
-                }
-                break;
+                obstacles.Add(pool.objectPool.GetObject());
             }
+        } 
+        else
+        {
+            Debug.LogError($"GetObstaclesByName func, obstacleName: '{obstacleName}'");
         }
 
         return obstacles;
@@ -73,50 +69,47 @@ public class ObstaclePoolManager : MonoBehaviour
     public List<ObstacleName> GetRegisteredObstacleName()
     {
         List<ObstacleName> obstacleNames = new List<ObstacleName>();
-        foreach (var info in registeredPools)
+        foreach (var obstacleName in _registeredObstacleName)
         {
-            obstacleNames.Add(info.obstacleName);
+            obstacleNames.Add(obstacleName);
         }
         return obstacleNames;
     }
 
     public int GetMaxMultiCountByName(ObstacleName obstacleName)
     {
-        int index = registeredPools.FindIndex(
-            p => p.obstacleName == obstacleName
-        );
-
-        if (index >= 0)
+        if (_pools.TryGetValue(obstacleName, out var pool))
         {
-            return registeredPools[index].maxMultiSpawnCount;
+            return pool.obstacleData.maxMultiSpawnCount;
         }
-
-        Debug.Log($"Could not find max multi spawn for {obstacleName}");
-        return 0;
+        else
+        {
+            Debug.Log($"Could not find max multi spawn for {obstacleName}");
+            return 0;
+        }
     }
 
     public void ReturnObstacle(ObstacleName obstacleName, GameObject obstacleObj)
     {
-        var info = registeredPools.Find(p => p.obstacleName == obstacleName);
-        if (info.pool != null)
+        if (_pools.TryGetValue(obstacleName, out var pool))
         {
-            info.pool.ReturnObject(obstacleObj);
+            pool.objectPool.ReturnObject(obstacleObj);
         }
         else
         {
-            Debug.LogWarning($"Could not find pool for obstacle name '{obstacleName}' to return object.");
+            Debug.LogError($"Can not find the object pool, obstacleName '{obstacleName}'");
         }
     }
 
     public ObstacleName OnRandomGetObstacleName()
     {
-        if (registeredPools == null || registeredPools.Count == 0)
+        if (_registeredObstacleName == null || _registeredObstacleName.Count == 0)
         {
             Debug.Log("No obstacles registered in ObstaclePoolManager!");
             return default;
         }
 
-        int randomIndex = Random.Range(0, registeredPools.Count);
-        return registeredPools[randomIndex].obstacleName;
+        int randomIndex = Random.Range(0, _registeredObstacleName.Count);
+        return _registeredObstacleName[randomIndex];
     }
 }

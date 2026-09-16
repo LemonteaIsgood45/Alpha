@@ -359,10 +359,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TunnelContainer
       objectReference: {fileID: 0}
-    - target: {fileID: 1169059897937088663, guid: d53d878e065939a48bab1760753ad9f9, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6866175537327034068, guid: d53d878e065939a48bab1760753ad9f9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

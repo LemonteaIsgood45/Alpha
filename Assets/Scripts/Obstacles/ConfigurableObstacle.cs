@@ -4,50 +4,18 @@ using UnityEngine;
 public class ConfigurableObstacle : MonoBehaviour
 {
     [SerializeField] public int difficulty = 0;
-    private List<GameObject> loadedObstacles;
+    private List<GameObject> _loadedObstacles;
 
-    private List<ObstacleBehavior> activeBehaviors = new List<ObstacleBehavior>();
+    private ObstacleBehaviorConfig _behavior;
 
+    private int _multiSpawnCount;
 
-    private int multiSpawnCount;
+    private ObstacleName _obstacleName;
 
-    ObstacleName obstacleName;
-
-    public void Initialize(ObstacleName obstacleName, List<ObstacleBehaviorConfig> obstacleBehaviorConfigs = null)
+    public void Initialize(ObstacleName obstacleName, int count = 1, ObstacleBehaviorConfig obstacleBehaviorConfigs = null)
     {
-        activeBehaviors.Clear();
-        multiSpawnCount = ObstaclePoolManager.instance.GetMaxMultiCountByName(obstacleName);
-        loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, 1);
-
-        foreach (GameObject obstacle in loadedObstacles)
-        {
-            obstacle.transform.position = transform.position;
-            obstacle.SetActive(true);
-            obstacle.transform.SetParent(transform, worldPositionStays: false);
-            obstacle.transform.localPosition = Vector3.zero;
-
-            var behaviors = obstacle.GetComponents<ObstacleBehavior>();
-            foreach (var behavior in behaviors)
-            {
-                ObstacleBehaviorConfig config = behavior switch
-                {
-                    SpinBehavior => new SpinConfig { SpinSpeed = new Vector3(0, 0, 100), Direction = SpinBehaviorDirection.Clockwise },
-                    OscillatingBehavior => new OscillatingConfig { Speed = 5f, Angle = 2f },
-                    _ => null
-                };
-
-                behavior.OnSpawn(config);
-                activeBehaviors.Add(behavior);
-            }
-        }
-        SpawnSingleCoinFromPool();
-    }
-
-    public void Initialize(ObstacleName obstacleName, int count, List<ObstacleBehaviorConfig> obstacleBehaviorConfigs = null)
-    {
-        activeBehaviors.Clear();
-    
-        multiSpawnCount = ObstaclePoolManager.instance.GetMaxMultiCountByName(obstacleName);
+        _multiSpawnCount = ObstaclePoolManager.instance.GetMaxMultiCountByName(obstacleName);
+        _obstacleName = obstacleName;
 
         if (count <= 0)
         {
@@ -55,42 +23,31 @@ public class ConfigurableObstacle : MonoBehaviour
             return;
         }
 
-        if (count > multiSpawnCount)
+        if (count > _multiSpawnCount)
         {
             Debug.LogError($"Count is larger than the max spawn count: {gameObject.name}, {obstacleName}, {count} count");
             return;
         }
 
-        loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, count);
+        _loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, count);
 
-        loadedObstacles[0].TryGetComponent<ObstacleContainer>(out ObstacleContainer script);
+        _loadedObstacles[0].TryGetComponent<ObstacleContainer>(out ObstacleContainer script);
         ObstacleMultiSpawnStrategyEnum multiSpawnStrategy = script.data.strategyEnum;
 
-        for (int i = 0; i < loadedObstacles.Count; i++)
+        for (int i = 0; i < _loadedObstacles.Count; i++)
         {
-            GameObject obstacle = loadedObstacles[i];
+            GameObject obstacle = _loadedObstacles[i];
 
             obstacle.SetActive(true);
             obstacle.transform.SetParent(transform, worldPositionStays: false);
             obstacle.transform.localPosition = Vector3.zero;
 
-            float angle = GetStrategyAngle(multiSpawnStrategy, i, count, multiSpawnCount);
+            float angle = GetStrategyAngle(multiSpawnStrategy, i, count, _multiSpawnCount);
             obstacle.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
-
-            var behaviors = obstacle.GetComponents<ObstacleBehavior>();
-
-            foreach (var behavior in behaviors)
-            {
-                ObstacleBehaviorConfig config = behavior switch
-                {
-                    SpinBehavior => new SpinConfig { SpinSpeed = new Vector3(0, 0, 100), Direction = SpinBehaviorDirection.Clockwise },
-                    OscillatingBehavior => new OscillatingConfig { Speed = 5f, Angle = 2f },
-                    _ => null
-                };
-
-                behavior.OnSpawn(config);
-                activeBehaviors.Add(behavior);
-            }
+        }
+        if (obstacleBehaviorConfigs != null)
+        {
+            _behavior = obstacleBehaviorConfigs;
         }
         SpawnSingleCoinFromPool();
     }
@@ -158,25 +115,16 @@ public class ConfigurableObstacle : MonoBehaviour
 
     private void Update()
     {
-        foreach(ObstacleBehavior behavior in activeBehaviors)
-        {
-            behavior.OnUpdate(Time.deltaTime);
-        }
+        _behavior?.Process(transform);
     }
 
-    public void Destroy()
+    public void ReturnObstacles()
     {
-        foreach (ObstacleBehavior behavior in activeBehaviors)
-        {
-            behavior.OnDespawn();
-        }
-
-        foreach (GameObject obstacle in loadedObstacles)
+        foreach (var obstacle in _loadedObstacles)
         {
             obstacle.transform.SetParent(null);
-            ObstaclePoolManager.instance.ReturnObstacle(obstacleName, obstacle);
-            obstacle.SetActive(false);
+            ObstaclePoolManager.instance.ReturnObstacle(_obstacleName, obstacle);
         }
-        loadedObstacles.Clear();
+        _loadedObstacles.Clear();
     }
 }

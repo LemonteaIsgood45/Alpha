@@ -19,13 +19,6 @@ public class TunnelRunner : MonoBehaviour
     float recycleThreshold = -100f;
     float tunnelLength = 99;
 
-    // Use this to change the config
-    private List<ObstacleBehaviorConfig> configs = new List<ObstacleBehaviorConfig>
-    {
-        new SpinConfig { SpinSpeed = new Vector3(0, 0, 180), Direction = SpinBehaviorDirection.Clockwise },
-        new OscillatingConfig { Speed = 3f, Angle = 1.5f }
-    };
-
     List<ISpawnStrategy> iSpawnStrategy = new();
     GameObject LastTunnel;
     float maxSpawn;
@@ -110,7 +103,12 @@ public class TunnelRunner : MonoBehaviour
         obstacle.transform.position = spawnOrigin;
         obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
         obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        script.Initialize(obstacleName);
+        var config = new SpinConfig
+        {
+            SpinSpeed = new Vector3(0, 0, 50f),
+            Direction = SpinBehaviorDirection.Clockwise
+        };
+        script.Initialize(obstacleName, 1, config);
         obstacle.SetActive(true);
         activeObstacles.Add(obstacle);
     }
@@ -122,7 +120,12 @@ public class TunnelRunner : MonoBehaviour
         obstacle.transform.position = spawnOrigin;
         obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
         obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        script.Initialize(obstacleName);
+        var config = new SpinConfig
+        {
+            SpinSpeed = new Vector3(0, 0, 50f),
+            Direction = SpinBehaviorDirection.Clockwise
+        };
+        script.Initialize(obstacleName, 1, config);
 
         obstacle.SetActive(true);
         activeObstacles.Add(obstacle);
@@ -137,6 +140,8 @@ public class TunnelRunner : MonoBehaviour
 
     private void RecycleObstacle(GameObject obstacle, int index)
     {
+        obstacle.TryGetComponent<ConfigurableObstacle>(out var script);
+        script.ReturnObstacles();
         obstacle.SetActive(false);
         activeObstacles.RemoveAt(index);
     }
