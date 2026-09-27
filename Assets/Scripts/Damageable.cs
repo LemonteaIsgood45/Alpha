@@ -1,5 +1,3 @@
-using System;
-using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 public class Damageable : MonoBehaviour
@@ -16,21 +14,21 @@ public class Damageable : MonoBehaviour
         }
     }
 
-    public bool Damage(int damage)
+    public void Damage(int damage)
     {
         if (!isActiveAndEnabled)
         {
-            return false;
+            return;
         }
 
         if (isInvulnerable)
         {
-            return false;
+            return ;
         }
 
         playerHealthData.ApplyChange(-damage);
 
-        return false;
+        return;
     }
 
 }

@@ -13,7 +13,10 @@ public class InvincibleEnable : MonoBehaviour
 
     private void OnEnable()
     {
-        StartCoroutine(Invincible());
+        if (!damageable.isInvulnerable)
+        {
+            StartCoroutine(Invincible());
+        }
     }
 
     public void OnInvincible()

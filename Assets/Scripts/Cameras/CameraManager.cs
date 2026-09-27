@@ -1,16 +1,23 @@
 using UnityEngine;
+using System.Collections.Generic;
+
+using Unity.Cinemachine;
 
 public class CameraManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private List<CinemachineCamera> _activeCinemachineCameras;
 
-    // Update is called once per frame
-    void Update()
+    private CinemachineCamera _currentCamera;
+
+    private void Awake()
     {
-        
+
+        for (int i = 0; i < _activeCinemachineCameras.Count; i++)
+        {
+            if (_activeCinemachineCameras[i].enabled)
+            {
+                _currentCamera = _activeCinemachineCameras[i];
+            }
+        }
     }
 }

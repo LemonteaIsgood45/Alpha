@@ -31,6 +31,7 @@ public class StandardSpiralSpawnStrategy : SpawnObstacleStrategy
 
         float angleStep = (End.angle + clockwise * _loops * 360 - Begin.angle) / _numberOfObstacle;
         float zPositionStep = (End.zPosition - Begin.zPosition) / _numberOfObstacle;
+        ActiveObstacles.Clear();
 
         for (int i = 0; i < _numberOfObstacle; i++)
         {
@@ -40,6 +41,8 @@ public class StandardSpiralSpawnStrategy : SpawnObstacleStrategy
             obstacle.transform.position = new Vector3(spawnOrigin.x, spawnOrigin.y, spawnOrigin.z + i *zPositionStep);
             obstacle.transform.localRotation = Quaternion.Euler(0, 0, Begin.angle + i * angleStep);
             obstacle.SetActive(true);
+
+            ActiveObstacles.Add(obstacle);
         }
     }
 }

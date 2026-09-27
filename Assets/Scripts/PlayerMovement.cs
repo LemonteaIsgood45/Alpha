@@ -37,11 +37,6 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    void OnMove(InputValue value)
-    {
-        moveValue = value.Get<Vector2>();
-    }
-
     private void FixedUpdate()
     {
         Rotation();

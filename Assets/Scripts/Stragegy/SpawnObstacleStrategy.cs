@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public struct TunnelPoint
 {
@@ -12,6 +13,7 @@ public abstract class SpawnObstacleStrategy
     public abstract TunnelPoint Begin { get; }
     public abstract TunnelPoint End { get; }
     public abstract float TunnelRadius { get; }
+    public List<GameObject> ActiveObstacles { get; protected set; } = new List<GameObject>();
 
     public abstract void ExecuteStrategy(Vector3 spawnOrigin);
 
