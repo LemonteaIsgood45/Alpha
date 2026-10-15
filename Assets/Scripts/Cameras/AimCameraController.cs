@@ -1,11 +1,12 @@
-using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class AimCamera : MonoBehaviour
+public class AimCameraController : MonoBehaviour
 {
+    [Header("Camera")]
     [SerializeField] private CinemachineCamera _camera;
     [SerializeField] private BoolEventChannelSO _aimCameraChannel;
+    [SerializeField] private Transform _cameraOffSet;
 
     private void OnEnable()
     {
@@ -22,10 +23,15 @@ public class AimCamera : MonoBehaviour
         if (value)
         {
             _camera.Priority = 11;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
         }
         else
         {
             _camera.Priority = 0;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
     }
 }

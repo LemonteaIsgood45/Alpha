@@ -1,6 +1,4 @@
-using NUnit.Framework.Constraints;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 public class ObstaclePoolManager : MonoBehaviour
@@ -29,19 +27,19 @@ public class ObstaclePoolManager : MonoBehaviour
 
         foreach (ObjectPool pool in pools)
         {
-            if (pool.poolObject == null)
+            if (pool.PoolObject == null)
             {
                 return;
             }
 
-            if (pool.poolObject.TryGetComponent<ObstacleContainer>(out var script))
+            if (pool.PoolObject.TryGetComponent<ObstacleContainer>(out var script))
             {
                 _pools.Add(script.data.obstacleName, new ObstaclePool { objectPool = pool, obstacleData = script.data });
                 _registeredObstacleName.Add(script.data.obstacleName);
             }
             else
             {
-                Debug.LogWarning($"Prefab '{pool.poolObject.name}' in ObjectPool is missing ObstacleData component!");
+                Debug.LogWarning($"Prefab '{pool.PoolObject.name}' in ObjectPool is missing ObstacleData component!");
             }
 
         }

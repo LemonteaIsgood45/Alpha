@@ -1,11 +1,10 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
 {
-    [SerializeField] private int amountToCreate;
-    [SerializeField] public GameObject poolObject;
+    [SerializeField] private int _amountToCreate;
+    [SerializeField] public GameObject PoolObject;
 
 
     //Rewrite using Queue later if shi get tough
@@ -15,7 +14,7 @@ public class ObjectPool : MonoBehaviour
 
     private void Awake()
     {
-        for (int i = 0; i < amountToCreate; i++)
+        for (int i = 0; i < _amountToCreate; i++)
         {
             CreateObject();
         }
@@ -23,7 +22,7 @@ public class ObjectPool : MonoBehaviour
 
     GameObject CreateObject()
     {
-        GameObject createdObject = Instantiate(poolObject, transform);
+        GameObject createdObject = Instantiate(PoolObject, transform);
         createdObjects.Add(createdObject);
         return createdObject;
     }
@@ -34,7 +33,6 @@ public class ObjectPool : MonoBehaviour
         {
             if (createdObjects[index].activeInHierarchy == false)
             {
-                createdObjects[index].SetActive(true);
                 return createdObjects[index];
             }
 

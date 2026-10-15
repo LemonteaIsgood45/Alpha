@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-[CreateAssetMenu(fileName = "BoolEventChannelSO", menuName = "Event/BoolEventChannelSO")]
+[CreateAssetMenu(fileName = "BoolEventChannelSO", menuName = "Events/BoolEventChannelSO")]
 public class BoolEventChannelSO : ScriptableObject
 {
     public UnityAction<bool> OnEventRaised;

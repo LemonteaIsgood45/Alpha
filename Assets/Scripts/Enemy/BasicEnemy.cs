@@ -3,30 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class BasicEnemy : BaseEnemy
+public class BasicEnemy : BaseEnemy, IDamageable
 {
     [SerializeField] public Animator animator;
 
-    [Header("Enemy Data")]
+    [Header("Physics")]
+    [SerializeField] public float CheckDistance = 10f;
+    [SerializeField] public float ArrivalThreshold = 2f;
+    [SerializeField] public float SegmentDuration = 1.0f;
+    [SerializeField] public float ChangeMoveDirectionAngle = 30;
+
     private int _currentHealth;
     private string _name => _enemyData.enemyName;
-
-    [Header("Physics")]
-    public float CheckDistance = 10f;
-    public float ArrivalThreshold = 2f;
-
     private LayerMask _layerMask;
     private Collider[] _onMoveHitBuffer = new Collider[10];
-
-    [Header("State machine")]
-    public float ChangeMoveDirectionAngle = 30;
     public Vector3 CurrentNavPoint;
-    public float SegmentDuration = 1.0f;
     public AnimationCurve SegmentEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     private StateMachine _stateMachine;
     private List<IEnemyRegion> enemyRegions;
-
     private Coroutine _OnMoveZigZagRoutine;
 
     private void Awake()
@@ -60,26 +55,18 @@ public class BasicEnemy : BaseEnemy
         _stateMachine.AddAnyTransition(To, Condition);
     }
 
-    private void OnTriggerEnter(Collider other)
+    public void TakeDamage(float amount, Vector3 hitPoint)
     {
-        if (other.CompareTag("projectile"))
-        {
-            //take damage or somthing
-        }
-    }
-
-    public void TakeDamage(int value)
-    {
-        _currentHealth -= value;
-        if (_currentHealth <= 0)
-        {
-            //Destroy this or return to pool if implemented
-        }
+        _currentHealth -= (int) amount;
     }
 
     private void Update()
     {
-        _stateMachine.Update();   
+        if (_currentHealth <= 0)
+        {
+
+        }
+        _stateMachine.Update(); 
     }
 
     private void FixedUpdate()

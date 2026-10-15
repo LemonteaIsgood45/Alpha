@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class BaseAbilityButton : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
 {
     [Header("BoolEventChannel")]
-    [SerializeField] private BoolEventChannelSO boolEventChannel;
+    [SerializeField] private BoolEventChannelSO _boolEventChannel;
 
     public bool IsInstant;
     
@@ -17,23 +17,38 @@ public class BaseAbilityButton : MonoBehaviour, IPointerEnterHandler, IPointerCl
         //hovershit
     }
 
+    private void OnEnable()
+    {
+        _boolEventChannel.OnEventRaised += OnActive;
+    }
+
+    private void OnDisable()
+    {
+        _boolEventChannel.OnEventRaised -= OnActive;
+    }
+
+    private void OnActive(bool value)
+    {
+        _clicked = value;
+    }
+
     public void OnPointerClick(PointerEventData pointerEventData)
     {
         _clicked = !_clicked;
 
-        if (boolEventChannel != null)
+        if (_boolEventChannel != null)
         {
             if (IsInstant)
             {
                 if (_clicked)
                 {
-                    boolEventChannel.RaiseEvent(true);
+                    _boolEventChannel.RaiseEvent(true);
                 }
                 _clicked = false;
             }
             else
             {
-                boolEventChannel.RaiseEvent(_clicked);
+                _boolEventChannel.RaiseEvent(_clicked);
             }
         }
         else

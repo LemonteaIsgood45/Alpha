@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: boolEventChannel
       value: 
       objectReference: {fileID: 11400000, guid: c91d0d520b98f294bb93dd422654d916, type: 2}
+    - target: {fileID: 894289738474034666, guid: 6236aa4ba80a6824e86d5446b3a3cf2a, type: 3}
+      propertyPath: _boolEventChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: c91d0d520b98f294bb93dd422654d916, type: 2}
     - target: {fileID: 2345728138688354733, guid: 6236aa4ba80a6824e86d5446b3a3cf2a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

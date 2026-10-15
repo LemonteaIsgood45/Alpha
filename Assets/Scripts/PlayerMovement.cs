@@ -21,6 +21,12 @@ public class PlayerMovement : MonoBehaviour
     private PlayerInput playerInput;
     private Vector2 moveValue;
 
+    private void Awake()
+    {
+        playerInput = GetComponent<PlayerInput>();
+        rb = GetComponent<Rigidbody>();
+    }
+
     private void OnEnable()
     {
         playerInput.actions.FindActionMap("Player")?.Enable();
@@ -31,10 +37,9 @@ public class PlayerMovement : MonoBehaviour
         playerInput.actions.FindActionMap("Player")?.Disable();
     }
 
-    private void Awake()
+    public void OnMove(InputValue value)
     {
-        playerInput = GetComponent<PlayerInput>();
-        rb = GetComponent<Rigidbody>();
+        moveValue = value.Get<Vector2>();
     }
 
     private void FixedUpdate()
