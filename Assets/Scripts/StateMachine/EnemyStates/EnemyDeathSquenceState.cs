@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyDeathSquenceState : BaseEnemyState
@@ -8,7 +9,12 @@ public class EnemyDeathSquenceState : BaseEnemyState
     private readonly float _crashTorque;
     private readonly float _downwardForce;
 
+    private readonly float _wobbleDuration = 1.2f;
+    private readonly float _wobbleSpeed = 25f;
+    private readonly float _wobbleAmount = 4f;
+
     private ParticleSystem _spawnedSmokeTrail;
+    private Coroutine _deathCoroutine;
     private bool _hasExploded = false;
 
     public EnemyDeathSquenceState(
@@ -27,7 +33,107 @@ public class EnemyDeathSquenceState : BaseEnemyState
     }
     public override void OnEnter()
     {
-        // stuff
+        _hasExploded = false;
+
+        _deathCoroutine = enemy.StartCoroutine(WobbleThenPlummetRoutine());
+    }
+
+    private IEnumerator WobbleThenPlummetRoutine()
+    {
+
+        if (_rb != null)
+        {
+            _rb.useGravity = false;
+            _rb.linearVelocity = Vector3.zero;
+        }
+
+        if (_smokeTrailPrefab != null)
+        {
+            _spawnedSmokeTrail = Object.Instantiate(_smokeTrailPrefab, enemy.transform.position, Quaternion.identity, enemy.transform);
+        }
+
+        float wobbleElapsedTime = 0f;
+
+        while (wobbleElapsedTime < _wobbleDuration)
+        {
+            wobbleElapsedTime += Time.deltaTime;
+
+            float wobbleX = Mathf.Sin(wobbleElapsedTime * _wobbleSpeed) * _wobbleAmount;
+            float wobbleY = Mathf.Cos(wobbleElapsedTime * _wobbleSpeed * 0.7f) * (_wobbleAmount * 0.5f);
+
+            Vector3 forwardDrift = enemy.transform.forward * (3f * Time.deltaTime);
+            Vector3 wobbleOffset = (enemy.transform.right * wobbleX + enemy.transform.up * wobbleY) * Time.deltaTime;
+
+            if (_rb != null)
+            {
+                _rb.MovePosition(_rb.position + forwardDrift + wobbleOffset);
+            }
+
+            yield return null;
+        }
+
+        if (_rb != null)
+        {
+            _rb.linearVelocity = (enemy.transform.forward * 4f) + (Vector3.down * 4f);
+
+            Vector3 randomTorque = new Vector3(
+                Random.Range(-_crashTorque, _crashTorque),
+                Random.Range(-_crashTorque, _crashTorque),
+                Random.Range(_crashTorque / 2f, _crashTorque)
+            );
+            _rb.AddTorque(randomTorque, ForceMode.Impulse);
+        }
+
+        float plummetElapsedTime = 0f;
+        float maxPlummetTime = 5f;
+
+        while (!_hasExploded && plummetElapsedTime < maxPlummetTime)
+        {
+            plummetElapsedTime += Time.fixedDeltaTime;
+            if (_rb != null)
+            {
+                _rb.AddForce(Vector3.down * _downwardForce, ForceMode.Acceleration);
+            }
+            yield return new WaitForFixedUpdate();
+        }
+
+        if (!_hasExploded)
+        {
+            Explode(enemy.transform.position);
+        }
+    }
+
+    public void HandleCollision(Collision collision)
+    {
+        if (_hasExploded) return;
+        _hasExploded = true;
+        Explode(collision.contacts[0].point);
+    }
+
+    private void Explode(Vector3 contactPoint)
+    {
+        if (_explosionEffectPrefab != null)
+        {
+            Object.Instantiate(_explosionEffectPrefab, contactPoint, Quaternion.identity);
+        }
+
+        if (_spawnedSmokeTrail != null)
+        {
+            _spawnedSmokeTrail.transform.SetParent(null);
+            var main = _spawnedSmokeTrail.main;
+            main.stopAction = ParticleSystemStopAction.Destroy;
+            _spawnedSmokeTrail.Stop();
+        }
+
+        if (_deathCoroutine != null)
+        {
+            enemy.StopCoroutine(_deathCoroutine);
+        }
+
+        if (enemy != null)
+        {
+            Object.Destroy(enemy.gameObject);
+        }
     }
 
     public override void OnExit()
@@ -44,10 +150,5 @@ public class EnemyDeathSquenceState : BaseEnemyState
     public override void Update()
     {
         // stuff
-    }
-
-    public void HandleCollision(Collision collision)
-    {
-
     }
 }

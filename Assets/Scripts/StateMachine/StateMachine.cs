@@ -60,6 +60,11 @@ public class StateMachine
         return node;
     }
 
+    public IState GetCurrentState()
+    {
+        return current.State;
+    }
+
     public ITransition GetTransition()
     {
         foreach (var transition in anyTransition)

@@ -13,9 +13,15 @@ public class BasicEnemy : BaseEnemy, IDamageable
     [SerializeField] public float SegmentDuration = 1.0f;
     [SerializeField] public float ChangeMoveDirectionAngle = 30;
 
+    [Header("Particles")]
+    [SerializeField] private ParticleSystem _smokeTrailPrefab;
+    [SerializeField] private GameObject _explosionEffectPrefab;
+
+    [SerializeField] private GameObjectEventChannelSO _onDeathEventChannelSO;
+
     private int _currentHealth;
     private string _name => _enemyData.enemyName;
-    private LayerMask _layerMask;
+    public LayerMask LayerMask;
     private Collider[] _onMoveHitBuffer = new Collider[10];
     public Vector3 CurrentNavPoint;
     public AnimationCurve SegmentEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -23,6 +29,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
     private StateMachine _stateMachine;
     private List<IEnemyRegion> enemyRegions;
     private Coroutine _OnMoveZigZagRoutine;
+    private EnemyDeathSquenceState _deathState;
 
     private void Awake()
     {
@@ -31,18 +38,20 @@ public class BasicEnemy : BaseEnemy, IDamageable
         enemyRegions = UnityEngine.Object.FindObjectsByType<MonoBehaviour>().OfType<IEnemyRegion>().ToList();
         Rb = GetComponent<Rigidbody>();
 
-        _layerMask = LayerMask.GetMask("Enemy");
         CurrentNavPoint = GetRandomDestination();
 
         _stateMachine = new StateMachine();
 
         var enemyHoveringState = new EnemyHoveringState(this, animator);
         var moveTowardNavPoint = new MoveTowardNavPoint(this, animator);
+        var enemyDeateSequence = new EnemyDeathSquenceState(this, animator, _smokeTrailPrefab, _explosionEffectPrefab);
 
         At(moveTowardNavPoint, enemyHoveringState, new FuncPredicate(() => Vector3.Distance(transform.position, CurrentNavPoint) < ArrivalThreshold));
         Any(moveTowardNavPoint, new FuncPredicate(() => Vector3.Distance(transform.position, CurrentNavPoint) >= ArrivalThreshold + 1f));
+        Any(enemyDeateSequence, new FuncPredicate(() => _currentHealth <= 0));
 
         _stateMachine.SetState(moveTowardNavPoint);
+        _deathState = enemyDeateSequence;
     }
 
     void At(IState From, IState To, IPredicate Condition)
@@ -58,20 +67,29 @@ public class BasicEnemy : BaseEnemy, IDamageable
     public void TakeDamage(float amount, Vector3 hitPoint)
     {
         _currentHealth -= (int) amount;
+        Debug.Log($"The enemy: {this} takes {amount} damages!");
     }
 
     private void Update()
     {
-        if (_currentHealth <= 0)
-        {
-
-        }
         _stateMachine.Update(); 
     }
 
     private void FixedUpdate()
     {
         _stateMachine.FixedUpdate();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_stateMachine.GetCurrentState() == _deathState)
+        {
+            _deathState.HandleCollision(collision);
+        }
+        else
+        {
+            //Maybe add some force
+        }
     }
 
     public override void OnMove()
@@ -139,7 +157,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
         Vector3 center = transform.position + (directionToTarget * CheckDistance / 2);
         Vector3 halfExtend = new Vector3(2, 2, CheckDistance / 2);
 
-        int hits = Physics.OverlapBoxNonAlloc(center, halfExtend, _onMoveHitBuffer, transform.rotation, _layerMask);
+        int hits = Physics.OverlapBoxNonAlloc(center, halfExtend, _onMoveHitBuffer, transform.rotation, LayerMask);
 
         if (hits == 0)
         {
@@ -164,8 +182,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
             Vector3 rotCenter = transform.position + (rotation * Vector3.forward * (CheckDistance / 2));
 
-            int hit = Physics.OverlapBoxNonAlloc(rotCenter, halfExtend, _onMoveHitBuffer, rotation, _layerMask);
-            Debug.Log($"Hits: {hit}, {_onMoveHitBuffer.GetType()}");
+            int hit = Physics.OverlapBoxNonAlloc(rotCenter, halfExtend, _onMoveHitBuffer, rotation, LayerMask);
 
             if (hit <= 0)
             {
@@ -199,6 +216,11 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
         int randomIndex = UnityEngine.Random.Range(0, randomRegion.NavPoints.Count);
         return randomRegion.NavPoints[randomIndex];
+    }
+
+    private void OnDestroy()
+    {
+        _onDeathEventChannelSO.RaiseEvent(this.gameObject);
     }
 
     private void OnDrawGizmos()

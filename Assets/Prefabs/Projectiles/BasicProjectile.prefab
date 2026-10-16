@@ -81,6 +81,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 448
   _rb: {fileID: 4929173544274965063}
+  _speed: 50
 --- !u!135 &4030928552123101594
 SphereCollider:
   m_ObjectHideFlags: 0

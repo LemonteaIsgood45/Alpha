@@ -6,8 +6,7 @@ public class BasicProjectile : MonoBehaviour
     [SerializeField] private float _lifeTime = 20f;
     [SerializeField] private LayerMask _hitLayerMask;
     [SerializeField] private Rigidbody _rb;
-
-    private float _speed = 10f;
+    [SerializeField] private float _speed = 50f;
     private float _currentLifeTime;
     private Vector3 _lastPosition;
 
@@ -50,7 +49,7 @@ public class BasicProjectile : MonoBehaviour
         {
             if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
             {
-                damageable.TakeDamage(25f, hit.point);
+                damageable.TakeDamage(1f, hit.point);
             }
             RequestReturn();
         }

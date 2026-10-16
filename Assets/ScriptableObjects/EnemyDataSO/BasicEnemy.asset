@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BasicEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: BasicEnemy
-  health: 3
+  health: 2
