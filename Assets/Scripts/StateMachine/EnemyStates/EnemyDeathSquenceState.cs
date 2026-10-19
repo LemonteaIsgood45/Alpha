@@ -16,18 +16,21 @@ public class EnemyDeathSquenceState : BaseEnemyState
     private ParticleSystem _spawnedSmokeTrail;
     private Coroutine _deathCoroutine;
     private bool _hasExploded = false;
+    private GameObjectEventChannelSO _onDeathEvent;
 
     public EnemyDeathSquenceState(
         BaseEnemy enemy,
         Animator animator,
         ParticleSystem smokeTrailPrefab,
         GameObject explosionEffectPrefab,
+        GameObjectEventChannelSO onDeathEvent = null,
         float crashTorque = 10f,
         float downwardForce = 15f) : base(enemy, animator)
     {
         _rb = enemy.GetComponent<Rigidbody>();
         _smokeTrailPrefab = smokeTrailPrefab;
         _explosionEffectPrefab = explosionEffectPrefab;
+        _onDeathEvent = onDeathEvent;
         _crashTorque = crashTorque;
         _downwardForce = downwardForce;
     }
@@ -132,7 +135,14 @@ public class EnemyDeathSquenceState : BaseEnemyState
 
         if (enemy != null)
         {
-            Object.Destroy(enemy.gameObject);
+            if (_onDeathEvent != null)
+            {
+                _onDeathEvent.RaiseEvent(enemy.gameObject);
+            }
+            else
+            {
+                Object.Destroy(enemy.gameObject);
+            }
         }
     }
 

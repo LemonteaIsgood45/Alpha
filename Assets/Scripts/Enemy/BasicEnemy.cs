@@ -19,6 +19,9 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
     [SerializeField] private GameObjectEventChannelSO _onDeathEventChannelSO;
 
+    [Header("References")]
+    [SerializeField] private ObjectPool _projectilePool;
+
     private int _currentHealth;
     private string _name => _enemyData.enemyName;
     public LayerMask LayerMask;
@@ -38,11 +41,17 @@ public class BasicEnemy : BaseEnemy, IDamageable
         enemyRegions = UnityEngine.Object.FindObjectsByType<MonoBehaviour>().OfType<IEnemyRegion>().ToList();
         Rb = GetComponent<Rigidbody>();
 
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            PlayerTransform = player.transform;
+        }
+
         CurrentNavPoint = GetRandomDestination();
 
         _stateMachine = new StateMachine();
 
-        var enemyHoveringState = new EnemyHoveringState(this, animator);
+        var enemyHoveringState = new EnemyHoveringState(this, animator, _projectilePool, PlayerTransform);
         var moveTowardNavPoint = new MoveTowardNavPoint(this, animator);
         var enemyDeateSequence = new EnemyDeathSquenceState(this, animator, _smokeTrailPrefab, _explosionEffectPrefab);
 
@@ -220,7 +229,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
     private void OnDestroy()
     {
-        _onDeathEventChannelSO.RaiseEvent(this.gameObject);
+        _onDeathEventChannelSO.RaiseEvent(gameObject);
     }
 
     private void OnDrawGizmos()

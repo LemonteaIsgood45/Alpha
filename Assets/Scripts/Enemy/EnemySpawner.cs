@@ -28,23 +28,24 @@ public class SpawnRequest
 }
 
 [System.Serializable]
-public struct EnemyPrefabData
+public struct EnemyPoolData
 {
     public EnemyType type;
-    public GameObject prefab;
+    public ObjectPool pool;
 }
 
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private GameObjectEventChannelSO _onDeathChannel;
+    [SerializeField] private Transform _playerTransform;
     [SerializeField] private int _maxEnemyAmount = 10;
     [SerializeField] private float _spawnInterval = 5f;
     [SerializeField] private int _maxEnemyInQueue = 10;
 
-    private List<GameObject> _activeEnemies = new List<GameObject>();
+    private List<(GameObject enemy, EnemyType type)> _activeEnemies = new List<(GameObject, EnemyType)>();
     private Queue<SpawnRequest> spawnQueue = new Queue<SpawnRequest>();
-    public List<EnemyPrefabData> enemyPrefabDatas;
-    private Dictionary<EnemyType, GameObject> _prefabLookup;
+    public List<EnemyPoolData> enemyPrefabDatas;
+    private Dictionary<EnemyType, ObjectPool> _prefabLookup;
     private float _processTimer;
 
     private void OnEnable()
@@ -59,12 +60,12 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
-        _prefabLookup = new Dictionary<EnemyType, GameObject>();
+        _prefabLookup = new Dictionary<EnemyType, ObjectPool>();
         foreach (var data in enemyPrefabDatas)
         {
             if (!_prefabLookup.ContainsKey(data.type))
             {
-                _prefabLookup.Add(data.type, data.prefab);
+                _prefabLookup.Add(data.type, data.pool);
             }
         }
 
@@ -116,7 +117,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        GameObject prefabToSpawn = _prefabLookup[request.enemyType];
+        GameObject spawnedEnemy = _prefabLookup[request.enemyType].GetObject();
 
         Vector3 position;
         Quaternion rotation = Quaternion.LookRotation(-Vector3.forward);
@@ -130,14 +131,30 @@ public class EnemySpawner : MonoBehaviour
                 position = new Vector3(Random.Range(-20, 20), Random.Range(-20, 20), 400);
                 break;
         }
+        spawnedEnemy.transform.position = position;
+        spawnedEnemy.transform.rotation = rotation;
 
-        GameObject spawnedEnemy = Instantiate(prefabToSpawn, position, rotation);
-        _activeEnemies.Add(spawnedEnemy);
+        spawnedEnemy.SetActive(true);
+
+        _activeEnemies.Add((spawnedEnemy, request.enemyType));
     }
 
 
     private void RemoveDeathEnemy(GameObject gameObject)
     {
-        _activeEnemies.Remove(gameObject);
+        int index = _activeEnemies.FindIndex(item => item.enemy == gameObject);
+
+        if (index != -1)
+        {
+            EnemyType enemyType = _activeEnemies[index].type;
+
+            _activeEnemies.RemoveAt(index);
+
+            if (_prefabLookup.TryGetValue(enemyType, out ObjectPool pool))
+            {
+                pool.ReturnObject(gameObject);
+                gameObject.SetActive(false);
+            }
+        }
     }
 }
