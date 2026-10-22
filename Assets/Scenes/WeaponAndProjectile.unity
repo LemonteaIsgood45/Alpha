@@ -390,6 +390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemyProjectile
       objectReference: {fileID: 0}
+    - target: {fileID: 6589686140129946558, guid: 780e506689ae7234db7f0b6dd6985841, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

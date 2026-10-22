@@ -3,19 +3,26 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Speed")]
     [SerializeField] private float turnSpeed = 30f;
     [SerializeField] private float moveSpeed = 20f;
 
-    // Rotation stuffs
+    [Header("Rotation")]
     [SerializeField] private float maxPitch = 30f;
     [SerializeField] private float maxYaw = 15f;
     [SerializeField] private float maxRoll = 30f;
+
+    [Header("Camera")]
+    [SerializeField] private Transform _cameraFollowObject;
+    [SerializeField] private float _distance = 10f;
+
     private float pitch;
     private float roll;
     private float yaw;
 
-    [SerializeField] private float smoothTime = 0.15f;
-    private Vector3 velocitySmoothing;
+    [Header("Player Movement")]
+    [SerializeField] private float _moveSmoothTime = 0.15f;
+    private Vector3 _movementSmoothing;
 
     protected Rigidbody rb;
     private PlayerInput playerInput;
@@ -42,10 +49,16 @@ public class PlayerMovement : MonoBehaviour
         moveValue = value.Get<Vector2>();
     }
 
+    private void Update()
+    {
+        //HandleCameraFollowObject();
+    }
+
     private void FixedUpdate()
     {
         Rotation();
         Move();
+        HandleCameraFollowObject();
     }
 
     void Rotation()
@@ -83,8 +96,13 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector3.SmoothDamp(
             rb.linearVelocity,
             targetVelocity,
-            ref velocitySmoothing,
-            smoothTime
+            ref _movementSmoothing,
+            _moveSmoothTime
         );
+    }
+
+    private void HandleCameraFollowObject()
+    {
+        _cameraFollowObject.position = transform.position + transform.forward * _distance;
     }
 }

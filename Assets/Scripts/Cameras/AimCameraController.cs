@@ -8,6 +8,12 @@ public class AimCameraController : MonoBehaviour
     [SerializeField] private BoolEventChannelSO _aimCameraChannel;
     [SerializeField] private Transform _cameraOffSet;
 
+    private void Awake()
+    {
+        CinemachineFollow follow = _camera.GetComponent<CinemachineFollow>();
+        follow.FollowOffset = _cameraOffSet.localPosition;
+    }
+
     private void OnEnable()
     {
         _aimCameraChannel.OnEventRaised += OnAbilityActive;

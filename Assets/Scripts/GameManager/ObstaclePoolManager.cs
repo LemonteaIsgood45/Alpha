@@ -1,16 +1,18 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ObstaclePoolManager : MonoBehaviour
 {
     public static ObstaclePoolManager instance;
-    private struct ObstaclePool
+    [Serializable]
+    public struct ObstaclePool
     {
         public ObjectPool objectPool;
         public ObstacleData obstacleData;
     }
-    private Dictionary<ObstacleName, ObstaclePool> _pools = new();
-    private List<ObstacleName> _registeredObstacleName = new();
+
+    public List<ObstaclePool> Pools = new List<ObstaclePool>();
 
     private void Awake()
     {
@@ -22,38 +24,19 @@ public class ObstaclePoolManager : MonoBehaviour
         }
 
         instance = this;
-
-        ObjectPool[] pools = GetComponents<ObjectPool>();
-
-        foreach (ObjectPool pool in pools)
-        {
-            if (pool.PoolObject == null)
-            {
-                return;
-            }
-
-            if (pool.PoolObject.TryGetComponent<ObstacleContainer>(out var script))
-            {
-                _pools.Add(script.data.obstacleName, new ObstaclePool { objectPool = pool, obstacleData = script.data });
-                _registeredObstacleName.Add(script.data.obstacleName);
-            }
-            else
-            {
-                Debug.LogWarning($"Prefab '{pool.PoolObject.name}' in ObjectPool is missing ObstacleData component!");
-            }
-
-        }
     }
 
-    public List<GameObject> GetObstaclesByName(ObstacleName obstacleName, int count)
+    public (List<GameObject> Obstacles, ObstacleData ObstacleData) GetObstaclesByName(ObstacleName obstacleName, int count)
     {
         List<GameObject> obstacles = new List<GameObject>();
 
-        if (_pools.TryGetValue(obstacleName, out var pool))
+        int index = Pools.FindIndex(pool => pool.obstacleData.obstacleName == obstacleName);
+
+        if (index != -1)
         {
             for (int i = 0; i < count; i++)
             {
-                obstacles.Add(pool.objectPool.GetObject());
+                obstacles.Add(Pools[index].objectPool.GetObject());
             }
         } 
         else
@@ -61,24 +44,16 @@ public class ObstaclePoolManager : MonoBehaviour
             Debug.LogError($"GetObstaclesByName func, obstacleName: '{obstacleName}'");
         }
 
-        return obstacles;
-    }
-
-    public List<ObstacleName> GetRegisteredObstacleName()
-    {
-        List<ObstacleName> obstacleNames = new List<ObstacleName>();
-        foreach (var obstacleName in _registeredObstacleName)
-        {
-            obstacleNames.Add(obstacleName);
-        }
-        return obstacleNames;
+        return (obstacles, Pools[index].obstacleData);
     }
 
     public int GetMaxMultiCountByName(ObstacleName obstacleName)
     {
-        if (_pools.TryGetValue(obstacleName, out var pool))
+        int index = Pools.FindIndex(p => p.obstacleData.obstacleName == obstacleName);
+
+        if (index != -1)
         {
-            return pool.obstacleData.maxMultiSpawnCount;
+            return Pools[index].obstacleData.maxMultiSpawnCount;
         }
         else
         {
@@ -89,9 +64,11 @@ public class ObstaclePoolManager : MonoBehaviour
 
     public void ReturnObstacle(ObstacleName obstacleName, GameObject obstacleObj)
     {
-        if (_pools.TryGetValue(obstacleName, out var pool))
+        int index = Pools.FindIndex(p => p.obstacleData.obstacleName == obstacleName);
+
+        if (index != -1)
         {
-            pool.objectPool.ReturnObject(obstacleObj);
+            Pools[index].objectPool.ReturnObject(obstacleObj);
         }
         else
         {
@@ -101,13 +78,13 @@ public class ObstaclePoolManager : MonoBehaviour
 
     public ObstacleName OnRandomGetObstacleName()
     {
-        if (_registeredObstacleName == null || _registeredObstacleName.Count == 0)
+        if (Pools.Count == 0)
         {
             Debug.Log("No obstacles registered in ObstaclePoolManager!");
             return default;
         }
 
-        int randomIndex = Random.Range(0, _registeredObstacleName.Count);
-        return _registeredObstacleName[randomIndex];
+        int randomIndex = UnityEngine.Random.Range(0, Pools.Count);
+        return Pools[randomIndex].obstacleData.obstacleName;
     }
 }

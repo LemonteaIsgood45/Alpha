@@ -11,18 +11,22 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private Transform _followObject;
     [SerializeField] private Transform _muzzle;
     [SerializeField] private ObjectPool _projectilePool;
+    [SerializeField] private GameObject _indicatorPrefab;
+    [SerializeField] private float _coolDown = 4;
 
     [Header("Rotation Settings")]
     [SerializeField] private float _maxAngle = 60;
     [SerializeField] private float _maxRange = 20f;
     [SerializeField] private float _mouseSensitivity = 0.1f;
-    [SerializeField] private float _maxRaycastDistance = 200f;
+    [SerializeField] private float _maxRaycastDistance = 1000f;
 
     public LayerMask RaycastLayerMask;
     private float _pitch = 0f;
     private float _yaw = 0f;
     private bool _isActive = false;
     private Vector2 _lookValue;
+    private Quaternion _rotation = new Quaternion();
+    private float _currentCoolDown;
 
     private void OnEnable()
     {
@@ -50,9 +54,10 @@ public class AimWeapon : MonoBehaviour, IWeapon
 
     private void OnAttack(InputValue value)
     {
-        if (_isActive)
+        if (_isActive && _currentCoolDown <= 0)
         {
             HandleShooting();
+            _currentCoolDown = _coolDown;
         }
     }
 
@@ -63,7 +68,19 @@ public class AimWeapon : MonoBehaviour, IWeapon
             HandleWeaponRotation();
             HandleAimingRay();
         } 
+        else
+        {
+            _followObject.position = transform.position + (transform.forward * _maxRange);
+        }
+
+        if (_currentCoolDown > 0) _currentCoolDown -= Time.deltaTime;
+
         _lookValue = Vector2.zero;
+    }
+
+    private void FixedUpdate()
+    {
+        HandleAimingRay();
     }
 
     private void LateUpdate()
@@ -85,6 +102,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
     {
         Debug.Log($"This {name} weapon is deactivated");
         _isActive = false;
+        ResetRotation();
     }
 
     public void OnActive(bool value)
@@ -107,23 +125,35 @@ public class AimWeapon : MonoBehaviour, IWeapon
         _yaw = Mathf.Clamp(_yaw, -_maxAngle, _maxAngle);
         _pitch = Mathf.Clamp(_pitch, -_maxAngle, _maxAngle);
 
-        transform.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
+        _rotation = Quaternion.Euler(_pitch, _yaw, 0f);
     }
 
     private void HandleFollowObject()
     {
-        _followObject.position = transform.position + (transform.forward * _maxRange);
+        _followObject.position = transform.position + (_rotation * Vector3.forward * _maxRange);
     }
 
     private void HandleAimingRay()
     {
-        // change the origin with a Transform of the muzzle 
-        Ray ray = new Ray(transform.position, transform.forward);
-
-        if (Physics.Raycast(ray, out RaycastHit hit, _maxRaycastDistance, RaycastLayerMask))
+        if (Physics.Raycast(_muzzle.position, _rotation * Vector3.forward, out RaycastHit hit, _maxRaycastDistance, RaycastLayerMask))
         {
             // hitPosition is for displaying or in the future add an interface like HighLightable then get the script to active the object own displaying hit function
-            Vector3 hitPosition = transform.position + (transform.forward * hit.distance);
+            Vector3 hitPosition = hit.point;
+
+            _followObject.position = hitPosition;
+
+            if (_indicatorPrefab != null)
+            {
+                _indicatorPrefab.transform.position = hitPosition;
+                _indicatorPrefab.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            if (_indicatorPrefab != null)
+            {
+                _indicatorPrefab.gameObject.SetActive(false);
+            }
         }
     }
 

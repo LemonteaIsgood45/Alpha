@@ -35,7 +35,6 @@ public class TunnelRunner : MonoBehaviour
             tunnels.Add(tunnel);
         }
 
-        activeObstacleNames = ObstaclePoolManager.instance.GetRegisteredObstacleName();
         LastTunnel = tunnels[tunnels.Count - 1];
         speed = GameManager.instance.tunnelSpeed;
     }

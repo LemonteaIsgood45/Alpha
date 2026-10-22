@@ -89,11 +89,12 @@ public class BasicEnemy : BaseEnemy, IDamageable
         _stateMachine.FixedUpdate();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
         if (_stateMachine.GetCurrentState() == _deathState)
         {
-            _deathState.HandleCollision(collision);
+            Debug.Log("Contact!");
+            _deathState.HandleCollision(other);
         }
         else
         {

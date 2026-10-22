@@ -29,10 +29,8 @@ public class ConfigurableObstacle : MonoBehaviour
             return;
         }
 
-        _loadedObstacles = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, count);
-
-        _loadedObstacles[0].TryGetComponent<ObstacleContainer>(out ObstacleContainer script);
-        ObstacleMultiSpawnStrategyEnum multiSpawnStrategy = script.data.strategyEnum;
+        var data = ObstaclePoolManager.instance.GetObstaclesByName(obstacleName, count);
+        _loadedObstacles = data.Obstacles;
 
         for (int i = 0; i < _loadedObstacles.Count; i++)
         {
@@ -42,7 +40,7 @@ public class ConfigurableObstacle : MonoBehaviour
             obstacle.transform.SetParent(transform, worldPositionStays: false);
             obstacle.transform.localPosition = Vector3.zero;
 
-            float angle = GetStrategyAngle(multiSpawnStrategy, i, count, _multiSpawnCount);
+            float angle = GetStrategyAngle(data.ObstacleData.strategyEnum, i, count, _multiSpawnCount);
             obstacle.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
         if (obstacleBehaviorConfigs != null)

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class EnemyDeathSquenceState : BaseEnemyState
 {
@@ -106,11 +107,13 @@ public class EnemyDeathSquenceState : BaseEnemyState
         }
     }
 
-    public void HandleCollision(Collision collision)
+    public void HandleCollision(Collider other)
     {
         if (_hasExploded) return;
         _hasExploded = true;
-        Explode(collision.contacts[0].point);
+
+        Vector3 hitPoint = other.ClosestPoint(enemy.transform.position);
+        Explode(hitPoint);
     }
 
     private void Explode(Vector3 contactPoint)
@@ -141,6 +144,7 @@ public class EnemyDeathSquenceState : BaseEnemyState
             }
             else
             {
+                Debug.Log("Enemy Destroyed");
                 Object.Destroy(enemy.gameObject);
             }
         }
