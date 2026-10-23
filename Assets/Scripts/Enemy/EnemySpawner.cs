@@ -124,11 +124,11 @@ public class EnemySpawner : MonoBehaviour
         switch (request.spawnType)
         {
             case SpawnType.REGION:
-                position = new Vector3(Random.Range(-20, 20), Random.Range(-20, 20), 400);
+                position = new Vector3(Random.Range(-6,6), Random.Range(-6, 6), 400);
                 break;
             
             default:
-                position = new Vector3(Random.Range(-20, 20), Random.Range(-20, 20), 400);
+                position = new Vector3(Random.Range(-6, 6), Random.Range(-6, 6), 400);
                 break;
         }
         spawnedEnemy.transform.position = position;

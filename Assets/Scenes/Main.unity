@@ -1108,7 +1108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  _amountToCreate: 50
+  _amountToCreate: 100
   PoolObject: {fileID: 7951075678105261439, guid: ff1a77eed0b08e247b7a494f3d9a28e0, type: 3}
 --- !u!1 &410087039
 GameObject:
@@ -6178,8 +6178,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fed846be4eb12914c90d0a297349a621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  configurableObstacles: {fileID: 398699135}
-  activeObstacleNames: 
+  _tunnelPool: {fileID: 1585570490}
+  _configurableObstaclePool: {fileID: 398699135}
+  _maxWaitingObstacleSpawnStrategy: 5
+  _speed: 50
+  _spawnPoint: {fileID: 0}
 --- !u!4 &2063824652
 Transform:
   m_ObjectHideFlags: 0

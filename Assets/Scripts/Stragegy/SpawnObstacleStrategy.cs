@@ -13,9 +13,13 @@ public abstract class SpawnObstacleStrategy
     public abstract TunnelPoint Begin { get; }
     public abstract TunnelPoint End { get; }
     public abstract float TunnelRadius { get; }
-    public List<GameObject> ActiveObstacles { get; protected set; } = new List<GameObject>();
+    public abstract GameObject StrategyEndPoint { get; }
+    public List<GameObject> ActiveGameObject { get; protected set; } = new List<GameObject>();
 
     public abstract void ExecuteStrategy(Vector3 spawnOrigin);
+    public abstract void MoveActiveGameObjects(Vector3 direction, float speed);
+    public abstract void Cleanup();
+    public abstract SpawnObstacleStrategy Clone();
 
     public Vector3 CylindricalToLocal(TunnelPoint tp)
     {
@@ -26,4 +30,5 @@ public abstract class SpawnObstacleStrategy
         float y = Mathf.Sin(rad) * actualRadius;
         return new Vector3(x, y, tp.zPosition);
     }
+
 }

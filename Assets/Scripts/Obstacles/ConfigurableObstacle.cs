@@ -3,13 +3,9 @@ using UnityEngine;
 
 public class ConfigurableObstacle : MonoBehaviour
 {
-    [SerializeField] public int difficulty = 0;
     private List<GameObject> _loadedObstacles;
-
     private ObstacleBehaviorConfig _behavior;
-
     private int _multiSpawnCount;
-
     private ObstacleName _obstacleName;
 
     public void Initialize(ObstacleName obstacleName, int count = 1, ObstacleBehaviorConfig obstacleBehaviorConfigs = null)
@@ -39,6 +35,7 @@ public class ConfigurableObstacle : MonoBehaviour
             obstacle.SetActive(true);
             obstacle.transform.SetParent(transform, worldPositionStays: false);
             obstacle.transform.localPosition = Vector3.zero;
+            obstacle.TryGetComponent<Rigidbody>(out Rigidbody rb);
 
             float angle = GetStrategyAngle(data.ObstacleData.strategyEnum, i, count, _multiSpawnCount);
             obstacle.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
@@ -47,7 +44,6 @@ public class ConfigurableObstacle : MonoBehaviour
         {
             _behavior = obstacleBehaviorConfigs;
         }
-        SpawnSingleCoinFromPool();
     }
 
     private float GetStrategyAngle(ObstacleMultiSpawnStrategyEnum strategy, int index, int currentCount, int maxCount)
@@ -71,44 +67,6 @@ public class ConfigurableObstacle : MonoBehaviour
             default:
                 return 0f;
         }
-    }
-
-    public void SpawnSingleCoinFromPool()
-    {
-        List<Transform> allAvailableSockets = new List<Transform>();
-
-        foreach (Transform child in GetComponentsInChildren<Transform>())
-        {
-            if (child.CompareTag("Socket"))
-            {
-                allAvailableSockets.Add(child);
-            }
-        }
-
-        if (allAvailableSockets.Count == 0)
-        {
-            Debug.LogWarning($"[ConfigurableObstacle] No child tagged 'Socket' was found on {gameObject.name}");
-            return;
-        }
-
-        int randomIndex = Random.Range(0, allAvailableSockets.Count);
-        Transform chosenSocket = allAvailableSockets[randomIndex];
-
-        GameObject coin = CoinPoolManager.instance.GetCoin();
-
-        if(coin == null)
-        {
-            Debug.LogError("[ConfigurableObstacle] CoinPoolManager returned null coin!");
-            return;
-        }
-        ;
-
-        coin.transform.SetParent(chosenSocket);
-        coin.transform.localScale = chosenSocket.localScale;
-        coin.transform.rotation = chosenSocket.rotation;
-        coin.transform.position = chosenSocket.position;
-
-        coin.SetActive(true);
     }
 
     private void Update()

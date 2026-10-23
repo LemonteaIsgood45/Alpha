@@ -1,25 +1,27 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TunnelRunner : MonoBehaviour
 {
+    [Header("ObjectPool Ref")]
+    [SerializeField] private ObjectPool _tunnelPool;
+    [SerializeField] private ObjectPool _configurableObstaclePool;
+
+    [Header("Parameters")]
+    [SerializeField] private int _maxWaitingObstacleSpawnStrategy = 5;
+    [SerializeField] private float _speed = 50f;
+    [SerializeField] private Transform _spawnPoint;
     private List<GameObject> tunnels = new();
-    private List<GameObject> activeObstacles = new();
-
     private List<GameObject> activeCoin = new();
-    public ObjectPool configurableObstacles;
-
-    public List<ObstacleName> activeObstacleNames;
-
-    float speed;
 
     //z - axis
     float recycleThreshold = -100f;
     float tunnelLength = 99;
 
-    List<ISpawnStrategy> iSpawnStrategy = new();
+    private List<SpawnObstacleStrategy> _obstacleSpawnStrategies = new();
+    private Queue<SpawnObstacleStrategy> _waitingObstacleSpawnStrategies = new();
+    private List<SpawnObstacleStrategy> _activeObstacleSpawnStrategies = new();
     GameObject LastTunnel;
     float maxSpawn;
 
@@ -28,7 +30,7 @@ public class TunnelRunner : MonoBehaviour
         maxSpawn = (GameManager.instance.totalTunnelSectionLoaded - 1) * tunnelLength;
         for (int i = 0; i < GameManager.instance.totalTunnelSectionLoaded; i++)
         {
-            GameObject tunnel = GameManager.instance.tunnelPool.GetObject();
+            GameObject tunnel = _tunnelPool.GetObject();
             tunnel.transform.position = transform.position + new Vector3(0, 0, tunnelLength) * i;
             tunnel.transform.localScale = transform.localScale;
             tunnel.SetActive(true);
@@ -36,39 +38,63 @@ public class TunnelRunner : MonoBehaviour
         }
 
         LastTunnel = tunnels[tunnels.Count - 1];
-        speed = GameManager.instance.tunnelSpeed;
     }
 
     private void Start()
     {
         InitSpawnStrategy();
         StartCoroutine(ProcessRulePipeline());
+        if (_spawnPoint != null)
+        {
+            ExecuteObstacleSpawnStrategy(_spawnPoint.position);
+        }
+        else
+        {
+            ExecuteObstacleSpawnStrategy(new Vector3(0, 0, 400));
+        }
     }
 
     private IEnumerator ProcessRulePipeline()
     {
+        // Change this while condition later!!!
         while (true)
         {
-            ISpawnStrategy strategy = iSpawnStrategy[UnityEngine.Random.Range(0, iSpawnStrategy.Count)];
-            Vector3 rotated = new Vector3(0, 0, UnityEngine.Random.Range(0, 360));
-            strategy.ExecuteStrategy(this, new Vector3(0, 0, maxSpawn), rotated);
-            yield return new WaitForSeconds(strategy.durationInSeconds);
+            if (_waitingObstacleSpawnStrategies.Count < _maxWaitingObstacleSpawnStrategy)
+            {
+                SpawnObstacleStrategy strategy = _obstacleSpawnStrategies[UnityEngine.Random.Range(0, _obstacleSpawnStrategies.Count)];
+                _waitingObstacleSpawnStrategies.Enqueue(strategy.Clone());
+            }
+            yield return new WaitForEndOfFrame();
         }
     }
 
     private void InitSpawnStrategy()
     {
-        iSpawnStrategy.Add(new ObstacleRandomSpawnStrategy(1000, 1));
+        _obstacleSpawnStrategies.Add(new StandardSpiralSpawnStrategy(
+            configurableObstaclePool: _configurableObstaclePool,
+            obstacleName: ObstacleName.Obstacle_Straight_1,
+            begin: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 0f },
+            end: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 100 },
+            radius: 7,
+            numberOfObstacle: 5,
+            loops: 2,
+            clockwise: true
+            )); 
+    }
 
-        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Curve, new Vector3(0, 0, 90), 30));
-        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Rectangle, new Vector3(0, 0, 90)));
-        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.Square, new Vector3(0, 0, 90)));
-        //iSpawnStrategy.Add(new ObstacleLinearSpawn(100, 1, ObstacleName.triangle, new Vector3(0, 0, 90)));
+    private void ExecuteObstacleSpawnStrategy(Vector3 spawnOrigin)
+    {
+        if (_waitingObstacleSpawnStrategies.Count > 0)
+        {
+            SpawnObstacleStrategy strategy = _waitingObstacleSpawnStrategies.Dequeue();
+            _activeObstacleSpawnStrategies.Add(strategy);
+            strategy.ExecuteStrategy(spawnOrigin);
+        }
     }
 
     private void Update()
     {
-        float moveDistance = speed * Time.deltaTime;
+        float moveDistance = _speed * Time.deltaTime;
 
         for (int i = 0; i < tunnels.Count; i++)
         {
@@ -80,54 +106,35 @@ public class TunnelRunner : MonoBehaviour
             }
         }
 
-        for (int i = activeObstacles.Count - 1; i >= 0; i--)
+        Vector3 spawnPos = _spawnPoint != null ? _spawnPoint.position : new Vector3(0, 0, 400);
+
+        if (_activeObstacleSpawnStrategies.Count == 0)
         {
-            activeObstacles[i].transform.Translate(Vector3.back * moveDistance, Space.World);
-            if (activeObstacles[i].transform.position.z <= recycleThreshold)
+            ExecuteObstacleSpawnStrategy(spawnPos);
+        }
+        else
+        {
+            if (_activeObstacleSpawnStrategies[_activeObstacleSpawnStrategies.Count - 1].StrategyEndPoint.transform.position.z <= spawnPos.z)
             {
-                RecycleObstacle(activeObstacles[i], i);
+                ExecuteObstacleSpawnStrategy(spawnPos);
             }
         }
     }
 
-    public void RegisterCoin(GameObject gameObject)
+    private void FixedUpdate()
     {
-        activeCoin.Add(gameObject);
-    }
-
-    public void ObstacleRandomSpawn(Vector3 spawnOrigin, Vector3 rotationOrigin)
-    {
-        ObstacleName obstacleName = ObstaclePoolManager.instance.OnRandomGetObstacleName();
-        GameObject obstacle = configurableObstacles.GetObject();
-        obstacle.transform.position = spawnOrigin;
-        obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
-        obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        var config = new SpinConfig
+        for (int i = _activeObstacleSpawnStrategies.Count - 1; i >= 0; i--)
         {
-            SpinSpeed = new Vector3(0, 0, 50f),
-            Direction = SpinBehaviorDirection.Clockwise
-        };
-        script.Initialize(obstacleName, 1, config);
-        obstacle.SetActive(true);
-        activeObstacles.Add(obstacle);
-    }
+            var strategy = _activeObstacleSpawnStrategies[i];
 
-    public void ObstacleNameSpawn(ObstacleName obstacleName, Vector3 spawnOrigin, Vector3 rotationOrigin)
-    {
-        GameObject obstacle = configurableObstacles.GetObject();
+            strategy.MoveActiveGameObjects(Vector3.back, _speed);
 
-        obstacle.transform.position = spawnOrigin;
-        obstacle.transform.rotation = Quaternion.Euler(rotationOrigin);
-        obstacle.TryGetComponent<ConfigurableObstacle>(out ConfigurableObstacle script);
-        var config = new SpinConfig
-        {
-            SpinSpeed = new Vector3(0, 0, 50f),
-            Direction = SpinBehaviorDirection.Clockwise
-        };
-        script.Initialize(obstacleName, 1, config);
-
-        obstacle.SetActive(true);
-        activeObstacles.Add(obstacle);
+            if (strategy.StrategyEndPoint.transform.position.z <= recycleThreshold)
+            {
+                strategy.Cleanup();
+                _activeObstacleSpawnStrategies.RemoveAt(i);
+            }
+        }
     }
 
     void RecycleTunnel(GameObject tunnel)
@@ -135,13 +142,5 @@ public class TunnelRunner : MonoBehaviour
         float highestZ = LastTunnel.transform.position.z;
         tunnel.transform.position = new Vector3(0, 0, highestZ + tunnelLength);
         LastTunnel = tunnel;
-    }
-
-    private void RecycleObstacle(GameObject obstacle, int index)
-    {
-        obstacle.TryGetComponent<ConfigurableObstacle>(out var script);
-        script.ReturnObstacles();
-        obstacle.SetActive(false);
-        activeObstacles.RemoveAt(index);
     }
 }
