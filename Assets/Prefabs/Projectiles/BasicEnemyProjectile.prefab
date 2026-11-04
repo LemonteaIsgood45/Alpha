@@ -135,10 +135,18 @@ MonoBehaviour:
   _rb: {fileID: 8633716364331791424}
   _speed: 70
   _lifeTime: 5
-  _targetRegionPrefab: {fileID: 9122521880506421297, guid: c8a3b670c542ff549997039d7c765bfb, type: 3}
+  _onReturnTargetIndicator: {fileID: 11400000, guid: 1390ac643d967bf49a61afeab84c833b, type: 2}
+  _redCubeIndicatorEventChannel: {fileID: 11400000, guid: 8263ff0ac9299564fbf321ec1c2f6fc4, type: 2}
+  _onReturnSelf: {fileID: 11400000, guid: a78395e416d240c47b0023afe4abf525, type: 2}
   _layerMask:
     serializedVersion: 2
     m_Bits: 1024
+  SpeedOverTime:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!135 &6589686140129946558
 SphereCollider:
   m_ObjectHideFlags: 0

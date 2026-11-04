@@ -3,5 +3,5 @@ using UnityEngine;
 
 public interface IEnemyRegion
 {
-    public List<Vector3> NavPoints { get; }
+    public Vector3 GetNavPoint();
 }

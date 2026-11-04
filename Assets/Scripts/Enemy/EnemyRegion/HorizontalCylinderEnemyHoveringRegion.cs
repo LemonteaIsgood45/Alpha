@@ -12,26 +12,33 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
     public int wireSegments = 24;
 
     [Header("Number of NavPoints")]
-    public int numberNavPoints = 30;
-    private List<Vector3> _navPoints;
+    [SerializeField] private int _numberNavPoints = 30;
+    private List<Vector3> _navPoints = new();
 
-    public List<Vector3> NavPoints 
-    { 
-        get
+    private void Awake()
+    {
+        if (_navPoints.Count == 0 || _navPoints == null)
         {
-            if (_navPoints == null || _navPoints.Count == 0)
-            {
-                GenerateNavPoints();
-            }
-            return _navPoints;
-        } 
+            GenerateNavPoints();
+        }
+    }
+
+    public Vector3 GetNavPoint()
+    {
+        if (_navPoints.Count == 0 || _navPoints == null)
+        {
+            GenerateNavPoints();
+        }
+
+        int index = UnityEngine.Random.Range(0, _navPoints.Count);
+        return _navPoints[index];
     }
 
     private void GenerateNavPoints()
     {
         _navPoints = new List<Vector3>();
 
-        for (int i = 0; i < numberNavPoints; i++)
+        for (int i = 0; i < _numberNavPoints; i++)
         {
             float angle = Random.Range(0, 2 * Mathf.PI);
             float distance = Random.Range(0, 0.9f * radius);
@@ -41,11 +48,6 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
             Vector3 point = transform.position + offset + transform.forward * zPos;
             _navPoints.Add(point);
         }
-    }
-
-    public List<Vector3> GetNavPoint()
-    {
-        return NavPoints;
     }
 
     private void OnDrawGizmos()

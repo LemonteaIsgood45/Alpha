@@ -14,10 +14,10 @@ public class EnemyDeathSquenceState : BaseEnemyState
     private readonly float _wobbleSpeed = 25f;
     private readonly float _wobbleAmount = 4f;
 
-    private ParticleSystem _spawnedSmokeTrail;
+    private readonly ParticleSystem _spawnedSmokeTrail;
     private Coroutine _deathCoroutine;
     private bool _hasExploded = false;
-    private GameObjectEventChannelSO _onDeathEvent;
+    private readonly GameObjectEventChannelSO _onDeathEvent;
 
     public EnemyDeathSquenceState(
         BaseEnemy enemy,
@@ -53,7 +53,7 @@ public class EnemyDeathSquenceState : BaseEnemyState
 
         if (_smokeTrailPrefab != null)
         {
-            _spawnedSmokeTrail = Object.Instantiate(_smokeTrailPrefab, enemy.transform.position, Quaternion.identity, enemy.transform);
+            // stuff with smoke trail
         }
 
         float wobbleElapsedTime = 0f;

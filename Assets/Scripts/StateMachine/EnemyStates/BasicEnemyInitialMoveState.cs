@@ -6,11 +6,11 @@ public class BasicEnemyInitialMoveState : BaseEnemyState
 
     public override void FixedUpdate()
     {
-        enemy.OnMove();
+
     }
 
     public override void OnExit()
     {
-        enemy.OnStopMove();
+
     }
 }

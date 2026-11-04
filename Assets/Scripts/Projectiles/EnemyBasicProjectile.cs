@@ -4,13 +4,14 @@ using UnityEngine.Events;
 public class EnemyBasicProjectile : MonoBehaviour
 {
     [SerializeField] private Rigidbody _rb;
-    [SerializeField] private float _speed = 70f;
+    [SerializeField] private float _speed = 50f;
     [SerializeField] private float _lifeTime = 5f;
-    [SerializeField] private GameObject _targetRegionPrefab;
+    [SerializeField] private GameObjectEventChannelSO _onReturnTargetIndicator;
+    [SerializeField] private GameObjectVector3EventChannelSO _redCubeIndicatorEventChannel;
+    [SerializeField] private GameObjectEventChannelSO _onReturnSelf;
     public LayerMask _layerMask;
-    private UnityAction<GameObject> _onReturnPool;
+    public AnimationCurve SpeedOverTime;
     private float _currentLifeTime = 0;
-    private Vector3 _targetRegionPosition;
 
     private void Awake()
     {
@@ -23,30 +24,24 @@ public class EnemyBasicProjectile : MonoBehaviour
     private void OnEnable()
     {
         _rb.linearVelocity = transform.forward * _speed;
-        _currentLifeTime = _lifeTime;
-        GetTargetRegion();
+        _currentLifeTime = 0;
+        RaycastTargetRegion();
     }
 
     private void Update()
     {
-        _currentLifeTime -= Time.deltaTime;
-        if (_currentLifeTime <= 0f)
+        _currentLifeTime += Time.deltaTime;
+        if (_currentLifeTime >= _lifeTime)
         {
             ReturnSelf();
-            return;
         }
     }
 
-    public void Initialize(UnityAction<GameObject> returnCallback)
-    {
-        _onReturnPool = returnCallback;
-    }
-
-    private void GetTargetRegion()
+    private void RaycastTargetRegion()
     {
         if (Physics.Raycast(gameObject.transform.position, gameObject.transform.forward, out RaycastHit hit, 200f, _layerMask))
         {
-            _targetRegionPosition = hit.point;
+            SetTargetIndicator(hit.point);
         }
         else
         {
@@ -54,21 +49,29 @@ public class EnemyBasicProjectile : MonoBehaviour
         }
     }
 
-    private void SetTargetRegionVisual()
+    private void OnTriggerExit(Collider other)
     {
-        Instantiate(_targetRegionPrefab);
-        _targetRegionPrefab.transform.SetParent(null);
+        if (other.gameObject.layer == 10)
+        {
+            _onReturnTargetIndicator.RaiseEvent(this.gameObject);
+        }
+    }
+
+    private void SetTargetIndicator(Vector3 position)
+    {
+        _redCubeIndicatorEventChannel.RaiseEvent(position, this.gameObject);
     }
 
     private void ReturnSelf()
     {
-        if (_onReturnPool == null)
+        if (_onReturnSelf != null)
         {
-            Destroy(this);
+            _onReturnTargetIndicator.RaiseEvent(this.gameObject);
+            _onReturnSelf.RaiseEvent(this.gameObject);
         }
         else
         {
-            _onReturnPool.Invoke(this.gameObject);
+            Destroy(this);
         }
     }
 }
