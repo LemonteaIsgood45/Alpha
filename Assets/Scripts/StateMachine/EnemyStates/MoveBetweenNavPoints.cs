@@ -14,22 +14,19 @@ public class MoveBetweenNavPoints : BaseEnemyState
 
     private readonly Collider[] _onMoveHitBuffer = new Collider[2];
     private readonly float CheckDistance = 4f;
-    private readonly float ArrivalThreshold = 2f;
+    private readonly float ArrivalThreshold = 0.005f;
     private readonly float ChangeMoveDirectionAngle = 70f;
-    private readonly MonoBehaviour _owner;
     private Coroutine _onMoveCoroutine;
 
     public MoveBetweenNavPoints(
-        BaseEnemy enemy, 
+        BaseEnemy enemy,
         Animator animator,
-        MonoBehaviour monoOwner,
         LayerMask layerMask,
         Rigidbody rb,
         Vector3 currentNavPoint,
         AnimationCurve speedCurve,
         float speed) : base(enemy, animator)
     {
-        this._owner = monoOwner;
         this._layerMask = layerMask;
         this._rb = rb;
         this._currentNavPoint = currentNavPoint;
@@ -41,7 +38,7 @@ public class MoveBetweenNavPoints : BaseEnemyState
     {
         if (_onMoveCoroutine == null)
         {
-            _onMoveCoroutine = _owner.StartCoroutine(OnMoveZigZag());
+            _onMoveCoroutine = enemy.StartCoroutine(OnMoveZigZag());
         }
     }
 
@@ -54,9 +51,8 @@ public class MoveBetweenNavPoints : BaseEnemyState
     {
         if (_onMoveCoroutine != null)
         {
-            _owner.StopCoroutine(_onMoveCoroutine);
+            enemy.StopCoroutine(_onMoveCoroutine);
             _onMoveCoroutine = null;
-            _rb.linearVelocity = Vector3.zero;
         }
     }
 
@@ -85,20 +81,15 @@ public class MoveBetweenNavPoints : BaseEnemyState
                 float t = Mathf.Clamp01(elapsedTime / SegmentDuration);
 
                 float currentEasedT = _speedCurve.Evaluate(t);
-                float nextEasedT = _speedCurve.Evaluate(Mathf.Clamp01((elapsedTime + Time.fixedDeltaTime) / SegmentDuration));
 
-                Vector3 currentPos = Vector3.Lerp(segmentStart, segmentEnd, currentEasedT);
-                Vector3 nextPos = Vector3.Lerp(segmentStart, segmentEnd, nextEasedT);
+                Vector3 targetPos = Vector3.Lerp(segmentStart, segmentEnd, currentEasedT);
 
-                Vector3 requiredVelocity = (nextPos - currentPos) / Time.fixedDeltaTime;
-
-                _rb.linearVelocity = requiredVelocity;
+                _rb.MovePosition(targetPos);
 
                 yield return new WaitForFixedUpdate();
             }
-
-            _rb.linearVelocity = Vector3.zero;
         }
+        _rb.MovePosition(_currentNavPoint);
     }
 
     private Vector3 GetMoveDirection()

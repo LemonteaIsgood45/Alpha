@@ -70,16 +70,16 @@ public class TunnelRunner : MonoBehaviour
 
     private void InitSpawnStrategy()
     {
-        _obstacleSpawnStrategies.Add(new StandardSpiralSpawnStrategy(
-            configurableObstaclePool: _configurableObstaclePool,
-            obstacleName: ObstacleName.Obstacle_Straight_1,
-            begin: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 0f },
-            end: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 100 },
-            radius: 7,
-            numberOfObstacle: 5,
-            loops: 2,
-            clockwise: true
-            )); 
+        //_obstacleSpawnStrategies.Add(new StandardSpiralSpawnStrategy(
+        //    configurableObstaclePool: _configurableObstaclePool,
+        //    obstacleName: ObstacleName.Obstacle_Straight_1,
+        //    begin: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 0f },
+        //    end: new TunnelPoint { angle = 0, radius = 0.5f, zPosition = 100 },
+        //    radius: 7,
+        //    numberOfObstacle: 5,
+        //    loops: 2,
+        //    clockwise: true
+        //    )); 
     }
 
     private void ExecuteObstacleSpawnStrategy(Vector3 spawnOrigin)

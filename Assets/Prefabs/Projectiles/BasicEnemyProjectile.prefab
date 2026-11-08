@@ -133,12 +133,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBasicProjectile
   _rb: {fileID: 8633716364331791424}
-  _speed: 70
-  _lifeTime: 5
+  _speed: 50
+  _lifeTime: 2
   _onReturnTargetIndicator: {fileID: 11400000, guid: 1390ac643d967bf49a61afeab84c833b, type: 2}
   _redCubeIndicatorEventChannel: {fileID: 11400000, guid: 8263ff0ac9299564fbf321ec1c2f6fc4, type: 2}
   _onReturnSelf: {fileID: 11400000, guid: a78395e416d240c47b0023afe4abf525, type: 2}
-  _layerMask:
+  _collidingLayer:
+    serializedVersion: 2
+    m_Bits: 704
+  _targetLayer:
     serializedVersion: 2
     m_Bits: 1024
   SpeedOverTime:

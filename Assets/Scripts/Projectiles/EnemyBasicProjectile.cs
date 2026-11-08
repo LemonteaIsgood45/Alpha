@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.Events;
 
-public class EnemyBasicProjectile : MonoBehaviour
+public class EnemyBasicProjectile : Projectile
 {
     [SerializeField] private Rigidbody _rb;
     [SerializeField] private float _speed = 50f;
@@ -9,7 +8,8 @@ public class EnemyBasicProjectile : MonoBehaviour
     [SerializeField] private GameObjectEventChannelSO _onReturnTargetIndicator;
     [SerializeField] private GameObjectVector3EventChannelSO _redCubeIndicatorEventChannel;
     [SerializeField] private GameObjectEventChannelSO _onReturnSelf;
-    public LayerMask _layerMask;
+    [SerializeField] private LayerMask _collidingLayer;
+    [SerializeField] private LayerMask _targetLayer;
     public AnimationCurve SpeedOverTime;
     private float _currentLifeTime = 0;
 
@@ -23,6 +23,12 @@ public class EnemyBasicProjectile : MonoBehaviour
 
     private void OnEnable()
     {
+        if (_rb != null)
+        {
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
+
         _rb.linearVelocity = transform.forward * _speed;
         _currentLifeTime = 0;
         RaycastTargetRegion();
@@ -39,7 +45,7 @@ public class EnemyBasicProjectile : MonoBehaviour
 
     private void RaycastTargetRegion()
     {
-        if (Physics.Raycast(gameObject.transform.position, gameObject.transform.forward, out RaycastHit hit, 200f, _layerMask))
+        if (Physics.Raycast(gameObject.transform.position, gameObject.transform.forward, out RaycastHit hit, 200f, _targetLayer))
         {
             SetTargetIndicator(hit.point);
         }
@@ -51,9 +57,14 @@ public class EnemyBasicProjectile : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.layer == 10)
+        if ((_targetLayer.value & (1 << other.gameObject.layer)) != 0)
         {
             _onReturnTargetIndicator.RaiseEvent(this.gameObject);
+        }
+
+        if ((_collidingLayer.value & (1 << other.gameObject.layer)) != 0)
+        {
+            ReturnSelf();
         }
     }
 
@@ -73,5 +84,15 @@ public class EnemyBasicProjectile : MonoBehaviour
         {
             Destroy(this);
         }
+    }
+
+    public override void Initialize(ProjectileData data)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public override void OnStart()
+    {
+        throw new System.NotImplementedException();
     }
 }

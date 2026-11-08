@@ -152,7 +152,10 @@ public class EnemyDeathSquenceState : BaseEnemyState
 
     public override void OnExit()
     {
-        // stuff
+        if (_deathCoroutine != null) enemy.StopCoroutine(_deathCoroutine);
+
+        _deathCoroutine = null;
+        _hasExploded = false;
     }
 
     public override void FixedUpdate()

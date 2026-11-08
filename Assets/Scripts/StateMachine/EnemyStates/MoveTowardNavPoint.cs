@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MoveTowardNavPoint : BaseEnemyState
@@ -8,6 +9,7 @@ public class MoveTowardNavPoint : BaseEnemyState
     private readonly AnimationCurve _speedCurve;
     private readonly float _stoppingDistance;
     private float _initialDistance;
+    private Coroutine _onMove;
     public MoveTowardNavPoint(
         BaseEnemy enemy,
         Animator animator,
@@ -27,39 +29,40 @@ public class MoveTowardNavPoint : BaseEnemyState
     public override void OnEnter()
     {
         _initialDistance = Vector3.Distance(enemy.transform.position, _currentNavPoint);
+        if (_onMove == null)
+        {
+            _onMove = enemy.StartCoroutine(OnMove());
+        }
     }
     
-    public override void FixedUpdate()
-    {
-        OnMove();
-    }
-
     public override void OnExit()
     {
         OnStopMove();
     }
 
-    private void OnMove()
+    private IEnumerator OnMove()
     {
-        float currentDistance = Vector3.Distance(enemy.transform.position, _currentNavPoint);
-
-        if (currentDistance > _stoppingDistance)
+        while (Vector3.Distance(_rb.transform.position, _currentNavPoint) >= _stoppingDistance)
         {
-            Vector3 direction = (_currentNavPoint - enemy.transform.position).normalized;
-
+            float currentDistance = Vector3.Distance(_rb.transform.position, _currentNavPoint);
             float progress = 1f - Mathf.Clamp01(currentDistance / _initialDistance);
             float currentSpeed = _speed * (_speedCurve != null ? _speedCurve.Evaluate(progress) : 1f);
 
-            _rb.linearVelocity = direction * currentSpeed;
+            Vector3 targetPosition = Vector3.MoveTowards(_rb.transform.position, _currentNavPoint, currentSpeed * Time.fixedDeltaTime);
+
+            _rb.MovePosition(targetPosition);
+            yield return new WaitForFixedUpdate();
         }
-        else
-        {
-            _rb.linearVelocity = Vector3.zero;
-        }
+
+        _rb.MovePosition(_currentNavPoint);
+        yield return null;
     }
 
     private void OnStopMove()
     {
-        _rb.linearVelocity = Vector3.zero;
+        if (_onMove == null) return;
+
+        enemy.StopCoroutine(_onMove);
+        _onMove = null;
     }
 }

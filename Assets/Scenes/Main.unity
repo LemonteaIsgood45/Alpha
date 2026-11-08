@@ -270,6 +270,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d36844210001cc74fbab94ec477904aa, type: 3}
+--- !u!1 &105679097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 105679098}
+  - component: {fileID: 105679100}
+  - component: {fileID: 105679101}
+  m_Layer: 0
+  m_Name: Enemy_WaitingProjectile
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &105679098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105679097}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 702568487}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &105679100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105679097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 400
+  PoolObject: {fileID: 8524720033550255581, guid: b26ba1b2011e4334c874d99569e37477, type: 3}
+--- !u!114 &105679101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105679097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f88d6beb43eeb148b7de0271e4b14d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyWaitingProjectilePoolManager
+  _enenmyWaitingProjectilePool: {fileID: 105679100}
+  _onReturnToPool: {fileID: 11400000, guid: a07e2af45701f3a48bbe88453d8648ea, type: 2}
 --- !u!1 &158640747
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,8 +820,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 374710238}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13559379, y: 0, z: 0, w: 0.99076456}
-  m_LocalPosition: {x: 0, y: 2, z: -5}
+  m_LocalRotation: {x: 0.05428432, y: 0, z: 0, w: 0.99852556}
+  m_LocalPosition: {x: 0, y: 1, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1380,7 +1441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1388,15 +1449,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1428,11 +1489,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2033,6 +2094,7 @@ Transform:
   m_Children:
   - {fileID: 158640748}
   - {fileID: 1177562123}
+  - {fileID: 105679098}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &752278172
@@ -3072,8 +3134,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1040429660}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13559379, y: 0, z: 0, w: 0.99076456}
-  m_LocalPosition: {x: 0, y: 2, z: -5}
+  m_LocalRotation: {x: 0.05428432, y: 0, z: 0, w: 0.99852556}
+  m_LocalPosition: {x: 0, y: 1, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3183,7 +3245,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 0.1, y: 0.1, z: 0.1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 2, z: -5}
+  FollowOffset: {x: 0, y: 1, z: -7}
 --- !u!1 &1041345738
 GameObject:
   m_ObjectHideFlags: 0
@@ -3635,7 +3697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  _amountToCreate: 100
+  _amountToCreate: 200
   PoolObject: {fileID: 5829138953649346977, guid: 780e506689ae7234db7f0b6dd6985841, type: 3}
 --- !u!1 &1202576590
 GameObject:
@@ -3901,8 +3963,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   _onDeathChannel: {fileID: 11400000, guid: ef5fbef55ba6d7c46b2f7f94d0444195, type: 2}
   _playerTransform: {fileID: 2011929794}
-  _maxEnemyAmount: 10
-  _spawnInterval: 5
+  _maxEnemyAmount: 1
+  _spawnInterval: 1
   _maxEnemyInQueue: 10
   enemyPrefabDatas:
   - type: 0
@@ -4122,7 +4184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  _amountToCreate: 100
+  _amountToCreate: 200
   PoolObject: {fileID: 434877799336736395, guid: 393c81f3d290b1240a3f3fd86c4a923e, type: 3}
 --- !u!1 &1322572150
 GameObject:
