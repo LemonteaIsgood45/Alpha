@@ -104,7 +104,7 @@ public class EnemySpawner : MonoBehaviour
 
                 SpawnRequest newReq = new SpawnRequest(randomType);
                 spawnQueue.Enqueue(newReq);
-                Debug.Log($"Queued request for: {randomType}. Queue size: {spawnQueue.Count}");
+                //Debug.Log($"Queued request for: {randomType}. Queue size: {spawnQueue.Count}");
             }
         }
     }

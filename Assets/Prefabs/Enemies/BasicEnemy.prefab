@@ -76,8 +76,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
   _enemyData: {fileID: 11400000, guid: 3c9c783f32dbd324a8f7e1e63a8b6d73, type: 2}
   animator: {fileID: 0}
-  ArrivalThreshold: 2
+  _arrivalThreshold: 0.005
   _baseSpeed: 40
+  _hoveringRange: 2
   _smokeTrailPrefab: {fileID: 0}
   _explosionEffectPrefab: {fileID: 0}
   _onDeathEventChannelSO: {fileID: 11400000, guid: ef5fbef55ba6d7c46b2f7f94d0444195, type: 2}

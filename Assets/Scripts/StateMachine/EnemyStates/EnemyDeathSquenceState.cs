@@ -107,12 +107,12 @@ public class EnemyDeathSquenceState : BaseEnemyState
         }
     }
 
-    public void HandleCollision(Collider other)
+    public void HandleCollision(Collision collision)
     {
         if (_hasExploded) return;
         _hasExploded = true;
 
-        Vector3 hitPoint = other.ClosestPoint(enemy.transform.position);
+        Vector3 hitPoint = collision.GetContact(0).point;
         Explode(hitPoint);
     }
 

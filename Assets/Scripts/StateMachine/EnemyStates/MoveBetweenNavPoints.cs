@@ -1,11 +1,11 @@
-using System.Collections.Generic;
 using System.Collections;
-using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class MoveBetweenNavPoints : BaseEnemyState
 {
-    private readonly Vector3 _currentNavPoint;
+    private readonly Transform _currentNavPoint;
     private readonly Rigidbody _rb;
     private readonly float _speed;
     private readonly AnimationCurve _speedCurve;
@@ -17,13 +17,14 @@ public class MoveBetweenNavPoints : BaseEnemyState
     private readonly float ArrivalThreshold = 0.005f;
     private readonly float ChangeMoveDirectionAngle = 70f;
     private Coroutine _onMoveCoroutine;
+    public UnityAction OnSwitchingNavPointEnded;
 
     public MoveBetweenNavPoints(
         BaseEnemy enemy,
         Animator animator,
         LayerMask layerMask,
         Rigidbody rb,
-        Vector3 currentNavPoint,
+        Transform currentNavPoint,
         AnimationCurve speedCurve,
         float speed) : base(enemy, animator)
     {
@@ -45,6 +46,7 @@ public class MoveBetweenNavPoints : BaseEnemyState
     public override void OnExit()
     {
         OnStopMove();
+        OnSwitchingNavPointEnded.Invoke();
     }
 
     private void OnStopMove()
@@ -58,14 +60,14 @@ public class MoveBetweenNavPoints : BaseEnemyState
 
     private IEnumerator OnMoveZigZag()
     {
-        while (Vector3.Distance(enemy.transform.position, _currentNavPoint) >= ArrivalThreshold)
+        while (Vector3.Distance(enemy.transform.position, _currentNavPoint.position) >= ArrivalThreshold)
         {
             Vector3 segmentStart = enemy.transform.position;
             Vector3 segmentEnd;
 
-            if (Vector3.Distance(segmentStart, _currentNavPoint) <= CheckDistance)
+            if (Vector3.Distance(segmentStart, _currentNavPoint.position) <= CheckDistance)
             {
-                segmentEnd = _currentNavPoint;
+                segmentEnd = _currentNavPoint.position;
             }
             else
             {
@@ -89,12 +91,15 @@ public class MoveBetweenNavPoints : BaseEnemyState
                 yield return new WaitForFixedUpdate();
             }
         }
-        _rb.MovePosition(_currentNavPoint);
+
+        _rb.MovePosition(_currentNavPoint.position);
+
+        OnSwitchingNavPointEnded?.Invoke();
     }
 
     private Vector3 GetMoveDirection()
     {
-        Vector3 directionToTarget = (_currentNavPoint - enemy.transform.position).normalized;
+        Vector3 directionToTarget = (_currentNavPoint.position - enemy.transform.position).normalized;
         Vector3 center = enemy.transform.position + (directionToTarget * CheckDistance / 2);
         Vector3 halfExtend = new Vector3(2, 2, CheckDistance / 2);
 

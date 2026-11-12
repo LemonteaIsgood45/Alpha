@@ -34,6 +34,13 @@ public class EnemyAttackState : BaseEnemyState
         _currentAttackPattern.ExecutePattern();
     }
 
+    public override void Update()
+    {
+        if (_currentAttackPattern == null || _currentAttackPattern.IsFinished)
+        {
+            OnAttackEnded?.Invoke();
+        }
+    }
 
     public override void OnExit()
     {

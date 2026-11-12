@@ -161,7 +161,7 @@ MonoBehaviour:
   _onReturnSelf: {fileID: 11400000, guid: a07e2af45701f3a48bbe88453d8648ea, type: 2}
   _collidingLayer:
     serializedVersion: 2
-    m_Bits: 704
+    m_Bits: 640
   _targetLayer:
     serializedVersion: 2
     m_Bits: 1024

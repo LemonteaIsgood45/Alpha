@@ -13,7 +13,7 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
 
     [Header("Number of NavPoints")]
     [SerializeField] private int _numberNavPoints = 30;
-    private List<Vector3> _navPoints = new();
+    private List<Transform> _navPoints = new();
 
     private void Awake()
     {
@@ -23,7 +23,7 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
         }
     }
 
-    public Vector3 GetNavPoint()
+    public Transform GetNavPoint()
     {
         if (_navPoints.Count == 0 || _navPoints == null)
         {
@@ -36,7 +36,7 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
 
     private void GenerateNavPoints()
     {
-        _navPoints = new List<Vector3>();
+        _navPoints = new List<Transform>();
 
         for (int i = 0; i < _numberNavPoints; i++)
         {
@@ -46,7 +46,9 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
 
             Vector3 offset = (transform.right * Mathf.Cos(angle) + transform.up * Mathf.Sin(angle)) * distance;
             Vector3 point = transform.position + offset + transform.forward * zPos;
-            _navPoints.Add(point);
+            GameObject navPoint = new GameObject();
+            navPoint.transform.position = point;
+            _navPoints.Add(navPoint.transform);
         }
     }
 

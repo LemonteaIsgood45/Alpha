@@ -641,6 +641,7 @@ Transform:
   m_Children:
   - {fileID: 1591441797}
   - {fileID: 1310441142}
+  - {fileID: 464788443}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &315517307
@@ -1254,6 +1255,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421088493}
   m_CullTransparentMesh: 1
+--- !u!1 &464788442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 464788443}
+  m_Layer: 0
+  m_Name: SmokePool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &464788443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464788442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 298903152}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &480299941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1441,7 +1473,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1449,15 +1481,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 80
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 80
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1489,11 +1521,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -50
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4724855394062728767, guid: 2f0884a435781ac40acabf1533152a46, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
