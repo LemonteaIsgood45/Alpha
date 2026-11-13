@@ -9,7 +9,6 @@ public class BasicProjectile : MonoBehaviour
     [SerializeField] private Rigidbody _rb;
     [SerializeField] private float _speed = 50f;
     [SerializeField] private ParticleSystem _explosion;
-    [SerializeField] private float _accelerateTime = 0.15f;
 
     private float _currentLifeTime;
     private Vector3 _lastPosition;

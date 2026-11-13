@@ -126,8 +126,8 @@ public class EnemyAttackState : BaseEnemyState
         return new XOAttackPatternConfig
         {
             Center = new Vector3(0, 0, 70),
-            Row = 5,
-            Column = 5
+            Row = 9,
+            Column = 9
         };
     }
 

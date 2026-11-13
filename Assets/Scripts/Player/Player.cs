@@ -3,7 +3,6 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     Damageable damageable;
-
     InvincibleEnable invincibleEnable;
 
     private void Awake()

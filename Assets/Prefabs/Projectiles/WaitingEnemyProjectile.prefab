@@ -153,9 +153,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c71c1b4d8a4a2e49a9fb9a9dd29dd78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitingEnemyProjectile
-  _rb: {fileID: 5826140417068996486}
-  _speed: 40
-  _lifeTime: 6
   _onReturnTargetIndicator: {fileID: 11400000, guid: 1390ac643d967bf49a61afeab84c833b, type: 2}
   _redCubeIndicatorEventChannel: {fileID: 11400000, guid: 8263ff0ac9299564fbf321ec1c2f6fc4, type: 2}
   _onReturnSelf: {fileID: 11400000, guid: a07e2af45701f3a48bbe88453d8648ea, type: 2}
@@ -165,6 +162,13 @@ MonoBehaviour:
   _targetLayer:
     serializedVersion: 2
     m_Bits: 1024
+  _collectLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _rb: {fileID: 5826140417068996486}
+  _speed: 40
+  _lifeTime: 6
+  _damage: 1
   SpeedOverTime:
     serializedVersion: 2
     m_Curve: []

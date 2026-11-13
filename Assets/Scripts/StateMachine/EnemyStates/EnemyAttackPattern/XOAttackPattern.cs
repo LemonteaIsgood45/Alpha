@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class XOAttackPattern : EnemyAttackPattern
 {
-    private float _radius = 8;
+    private float _radius = 10;
     private float _spacing = 2;
     private float _projectileRadius = 1;
     private Vector3 _center;

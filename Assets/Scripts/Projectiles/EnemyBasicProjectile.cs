@@ -2,14 +2,21 @@ using UnityEngine;
 
 public class EnemyBasicProjectile : Projectile
 {
-    [SerializeField] private Rigidbody _rb;
-    [SerializeField] private float _speed = 50f;
-    [SerializeField] private float _lifeTime = 5f;
+    [Header("Event channels")]
     [SerializeField] private GameObjectEventChannelSO _onReturnTargetIndicator;
     [SerializeField] private GameObjectVector3EventChannelSO _redCubeIndicatorEventChannel;
     [SerializeField] private GameObjectEventChannelSO _onReturnSelf;
+
+    [Header("Layer masks")]
     [SerializeField] private LayerMask _collidingLayer;
     [SerializeField] private LayerMask _targetLayer;
+    [SerializeField] private LayerMask _collectLayer;
+
+    [Header("Parameters")]
+    [SerializeField] private Rigidbody _rb;
+    [SerializeField] private float _speed = 50f;
+    [SerializeField] private float _lifeTime = 5f;
+    [SerializeField] private int _damage = 1;
     public AnimationCurve SpeedOverTime;
     private float _currentLifeTime = 0;
 
@@ -62,10 +69,20 @@ public class EnemyBasicProjectile : Projectile
             _onReturnTargetIndicator.RaiseEvent(this.gameObject);
         }
 
+        if ((_collectLayer.value & (1 << other.gameObject.layer)) != 0)
+        {
+            other.TryGetComponent<Damageable>(out Damageable script);
+            script.Damage(_damage);
+            ReturnSelf();
+            return;
+        }
+
         if ((_collidingLayer.value & (1 << other.gameObject.layer)) != 0)
         {
             ReturnSelf();
+            return;
         }
+
     }
 
     private void SetTargetIndicator(Vector3 position)
