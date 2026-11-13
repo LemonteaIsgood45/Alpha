@@ -13,6 +13,7 @@ public class MoveTowardNavPoint : BaseEnemyState
     private float _initialDistance;
     private Coroutine _onMove;
     public UnityAction OnComplete;
+    private const float MinSpeedFactor = 0.1f;
     public MoveTowardNavPoint(
         BaseEnemy enemy,
         Animator animator,
@@ -31,7 +32,8 @@ public class MoveTowardNavPoint : BaseEnemyState
 
     public override void OnEnter()
     {
-        _initialDistance = Vector3.Distance(enemy.transform.position, _getTarget().position);
+        OnStopMove();
+        _initialDistance = Mathf.Max(Vector3.Distance(enemy.transform.position, _getTarget().position), 0.01f);
         if (_onMove == null)
         {
             _onMove = enemy.StartCoroutine(OnMove());
@@ -46,21 +48,24 @@ public class MoveTowardNavPoint : BaseEnemyState
 
     private IEnumerator OnMove()
     {
-        while (Vector3.Distance(_rb.transform.position, _getTarget().position) >= _stoppingDistance)
+        while (true)
         {
-            float currentDistance = Vector3.Distance(_rb.transform.position, _getTarget().position);
-            float progress = 1f - Mathf.Clamp01(currentDistance / _initialDistance);
-            float currentSpeed = _speed * (_speedCurve != null ? _speedCurve.Evaluate(progress) : 1f);
+            Vector3 target = _getTarget().position;
+            float dist = Vector3.Distance(_rb.position, target);
+            if (dist < _stoppingDistance) break;
 
-            Vector3 targetPosition = Vector3.MoveTowards(_rb.transform.position, _getTarget().position, currentSpeed * Time.fixedDeltaTime);
+            float progress = 1f - Mathf.Clamp01(dist / _initialDistance);
+            float factor = _speedCurve != null
+                ? Mathf.Max(_speedCurve.Evaluate(progress), MinSpeedFactor)
+                : 1f;
 
-            _rb.MovePosition(targetPosition);
+            _rb.MovePosition(Vector3.MoveTowards(_rb.position, target, _speed * factor * Time.fixedDeltaTime));
             yield return new WaitForFixedUpdate();
         }
 
         _rb.MovePosition(_getTarget().position);
+        _onMove = null;
         OnComplete?.Invoke();
-        yield return null;
     }
 
     private void OnStopMove()

@@ -138,8 +138,11 @@ public class BasicEnemy : BaseEnemy, IDamageable
             _rb.angularVelocity = Vector3.zero;
             transform.rotation = Quaternion.identity;
         }
+        _hasArrived = false;
         _isSwitchingNavPoint = false;
         _isAttacking = false;
+        _attackTimer = _timeBetweenAttacks;
+        _switchingTimer = 2f;
         _stateMachine.SetState(_moveTowardNavPoint);
     }
 
@@ -200,6 +203,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
         if (_switchingTimer <= 0)
         {
             _isSwitchingNavPoint = true;
+            _hasArrived = false;
             CurrentNavPoint = GetRandomDestination();
             Debug.Log("Switching");
         }

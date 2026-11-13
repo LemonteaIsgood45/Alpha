@@ -120,7 +120,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.10974121
+      value: 0.2
       inSlope: 10.919285
       outSlope: 10.919285
       tangentMode: 0
@@ -156,7 +156,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0
+      value: 0.2
       inSlope: -7.0619025
       outSlope: -7.0619025
       tangentMode: 0
@@ -170,7 +170,7 @@ MonoBehaviour:
   LayerMask:
     serializedVersion: 2
     m_Bits: 256
-  CurrentNavPoint: {x: 0, y: 0, z: 0}
+  CurrentNavPoint: {fileID: 0}
 --- !u!65 &2329246093468381427
 BoxCollider:
   m_ObjectHideFlags: 0
