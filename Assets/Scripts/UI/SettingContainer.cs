@@ -1,0 +1,66 @@
+using UnityEngine;
+
+public class SettingContainer : MonoBehaviour
+{
+    [SerializeField] private VoidEventChannelSO _onSetting;
+    private CanvasGroup canvasGroup;
+    private bool _isEnable = false;
+
+    void Awake()
+    {
+        canvasGroup = GetComponent<CanvasGroup>();
+
+        if (!_isEnable)
+        {
+            FadeOutAndDisable();
+        }
+        else
+        {
+            FadeInAndEnable();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (_onSetting != null)
+        {
+            _onSetting.OnEventRaised += OnSetting;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (_onSetting != null)
+        {
+            _onSetting.OnEventRaised -= OnSetting;
+        }
+    }
+
+    private void OnSetting()
+    {
+        if (_isEnable)
+        {
+            FadeOutAndDisable();
+        }
+        else
+        {
+            FadeInAndEnable();
+        }
+
+        _isEnable = !_isEnable;
+    }
+
+    public void FadeOutAndDisable()
+    {
+        canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+    }
+
+    public void FadeInAndEnable()
+    {
+        canvasGroup.alpha = 1f;
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
+    }
+}

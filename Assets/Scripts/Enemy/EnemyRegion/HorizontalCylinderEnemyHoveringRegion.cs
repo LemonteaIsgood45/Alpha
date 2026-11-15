@@ -48,6 +48,7 @@ public class HorizontalCylinderEnemyHoveringRegion : MonoBehaviour, IEnemyRegion
             Vector3 point = transform.position + offset + transform.forward * zPos;
             GameObject navPoint = new GameObject();
             navPoint.transform.position = point;
+            navPoint.transform.SetParent(gameObject.transform);
             _navPoints.Add(navPoint.transform);
         }
     }

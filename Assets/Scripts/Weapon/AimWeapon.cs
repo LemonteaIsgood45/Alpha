@@ -14,6 +14,10 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private GameObject _indicatorPrefab;
     [SerializeField] private float _coolDown = 4;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _fireWeapon;
+    [SerializeField, Range(0.0001f, 1)] private float _fireVolume;
+
     [Header("Rotation Settings")]
     [SerializeField] private float _maxAngle = 60;
     [SerializeField] private float _maxRange = 20f;
@@ -170,6 +174,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
         projectile.gameObject.transform.rotation = Quaternion.LookRotation((_followObject.position - _muzzle.position).normalized);
 
         projectile.SetActive(true);
+        AudioManager.instance.PlaySoundFXClip(_fireWeapon, this.transform, _fireVolume);
         // Maybe do the shooting here to pass parameters into the projectile
     }
 

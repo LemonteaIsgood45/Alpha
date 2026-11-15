@@ -83,11 +83,10 @@ MonoBehaviour:
   _lifeTime: 30
   _hitLayerMask:
     serializedVersion: 2
-    m_Bits: 448
+    m_Bits: 320
   _rb: {fileID: 4929173544274965063}
   _speed: 100
   _explosion: {fileID: 1211580660810978109}
-  _accelerateTime: 0.15
   SpeedOverTime:
     serializedVersion: 2
     m_Curve:

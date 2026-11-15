@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.2
       inSlope: 4.2747474
       outSlope: 4.2747474
       tangentMode: 0
