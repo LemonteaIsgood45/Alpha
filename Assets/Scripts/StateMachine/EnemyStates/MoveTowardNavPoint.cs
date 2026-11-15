@@ -33,7 +33,7 @@ public class MoveTowardNavPoint : BaseEnemyState
     public override void OnEnter()
     {
         OnStopMove();
-        _initialDistance = Mathf.Max(Vector3.Distance(enemy.transform.position, _getTarget().position), 0.01f);
+        _initialDistance = Mathf.Max(Vector3.Distance(enemy.transform.position, _getTarget().position), 0.1f);
         if (_onMove == null)
         {
             _onMove = enemy.StartCoroutine(OnMove());

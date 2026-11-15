@@ -7,7 +7,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
     [SerializeField] public Animator animator;
 
     [Header("Physics")]
-    [SerializeField] private float _arrivalThreshold = 0.005f;
+    [SerializeField] private float _arrivalThreshold = 0.1f;
     [SerializeField] private float _baseSpeed;
     [SerializeField] private float _hoveringRange = 2f;
 

@@ -14,7 +14,7 @@ public class MoveBetweenNavPoints : BaseEnemyState
 
     private readonly Collider[] _onMoveHitBuffer = new Collider[2];
     private readonly float CheckDistance = 4f;
-    private readonly float ArrivalThreshold = 0.005f;
+    private readonly float ArrivalThreshold = 0.1f;
     private readonly float ChangeMoveDirectionAngle = 70f;
     private Coroutine _onMoveCoroutine;
     public UnityAction OnSwitchingNavPointEnded;
