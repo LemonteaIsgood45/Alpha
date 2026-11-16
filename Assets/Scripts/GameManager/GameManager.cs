@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
     //Remember the ObjectPool foo
     [SerializeField] public int totalTunnelSectionLoaded = 10; 
 
-    public ObjectPool tunnelPool;
     public bool isHandGestureMode = false;
     private void Awake()
     {
@@ -23,5 +22,6 @@ public class GameManager : MonoBehaviour
         instance = this;
         //refactor this
         Time.timeScale = 1f;
+        DontDestroyOnLoad(gameObject);
     }
 }

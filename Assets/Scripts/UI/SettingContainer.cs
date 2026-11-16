@@ -62,6 +62,15 @@ public class SettingContainer : MonoBehaviour
         _isEnable = !_isEnable;
     }
 
+    public void Close()
+    {
+        if (_isEnable)
+        {
+            FadeOutAndDisable();
+            _isEnable = false;
+        }
+    }
+
     public void FadeOutAndDisable()
     {
         canvasGroup.alpha = 0f;
