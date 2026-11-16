@@ -36,6 +36,18 @@ public class SettingContainer : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (_isEnable)
+        {
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
     private void OnSetting()
     {
         if (_isEnable)

@@ -23,6 +23,15 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private float _maxRange = 20f;
     [SerializeField] private float _mouseSensitivity = 0.1f;
     [SerializeField] private float _maxRaycastDistance = 1000f;
+    [SerializeField] private float _gestureSmoothing = 15f;
+
+    [Header("Hand Gesture Tuning")]
+    [SerializeField] private float _aimGainX = 5f;
+    [SerializeField] private float _aimGainY = 7f;
+    [SerializeField] private float _jitterDeadzone = 0.4f;
+    [SerializeField] private float _slowSmoothing = 4f; 
+    [SerializeField] private float _fastSmoothing = 25f; 
+    [SerializeField] private float _fastDistance = 10f;
 
     public LayerMask RaycastLayerMask;
     private float _pitch = 0f;
@@ -69,9 +78,10 @@ public class AimWeapon : MonoBehaviour, IWeapon
     {
         if (_isActive)
         {
-            HandleWeaponRotation();
+            if (GameManager.instance.isHandGestureMode) HandleWeaponRotationHandGesture();
+            else HandleWeaponRotation();
             HandleAimingRay();
-        } 
+        }
         else
         {
             _followObject.position = transform.position + (transform.forward * _maxRange);
@@ -113,6 +123,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
     {
         if (value)
         {
+            if (_isActive) return;
             Active();
         }
         else
@@ -129,6 +140,29 @@ public class AimWeapon : MonoBehaviour, IWeapon
         _yaw = Mathf.Clamp(_yaw, -_maxAngle, _maxAngle);
         _pitch = Mathf.Clamp(_pitch, -_maxAngle, _maxAngle);
 
+        _rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+    }
+    public virtual void HandleWeaponRotationHandGesture()
+    {
+        var g = GestureReceiver.Instance;
+        if (g == null) return;
+
+        float targetYaw = g.AimX * _maxAngle;
+        float targetPitch = g.AimY * _maxAngle;
+
+        float dYaw = targetYaw - _yaw;
+        float dPitch = targetPitch - _pitch;
+        float dist = Mathf.Sqrt(dYaw * dYaw + dPitch * dPitch);
+
+        if (dist > _jitterDeadzone)
+        {
+            float speed = Mathf.Lerp(_slowSmoothing, _fastSmoothing, Mathf.Clamp01(dist / _fastDistance));
+            float t = 1f - Mathf.Exp(-speed * Time.deltaTime);
+            _yaw = Mathf.Lerp(_yaw, targetYaw, t);
+            _pitch = Mathf.Lerp(_pitch, targetPitch, t);
+        }
+
+        Debug.Log($"target {targetYaw:F0},{targetPitch:F0} | actual {_yaw:F0},{_pitch:F0}");
         _rotation = Quaternion.Euler(_pitch, _yaw, 0f);
     }
 

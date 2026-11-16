@@ -91,7 +91,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        Vector3 targetVelocity = new Vector3(moveValue.x * moveSpeed, moveValue.y * moveSpeed, 0f);
+        Vector3 targetVelocity;
+        if (GameManager.instance.isHandGestureMode)
+        {
+            var g = GestureReceiver.Instance;
+            targetVelocity = new Vector3(g.MoveX * moveSpeed, g.MoveY * moveSpeed, 0f);
+            Debug.Log($"{g.MoveX} {g.MoveY} {g.Shooting}");
+        }
+        else
+        {
+            targetVelocity = new Vector3(moveValue.x * moveSpeed, moveValue.y * moveSpeed, 0f);
+        }
 
         rb.linearVelocity = Vector3.SmoothDamp(
             rb.linearVelocity,

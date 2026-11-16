@@ -29,9 +29,10 @@ public class AimCameraController : MonoBehaviour
         if (value)
         {
             _camera.Priority = 11;
-            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.lockState = GameManager.instance.isHandGestureMode
+                ? CursorLockMode.Confined
+                : CursorLockMode.Locked;
             Cursor.visible = false;
-
         }
         else
         {
