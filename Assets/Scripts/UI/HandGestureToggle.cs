@@ -45,4 +45,9 @@ public class HandGestureToggle : MonoBehaviour
             myToggle.SetIsOnWithoutNotify(state);
         }
     }
+
+    public void TurnOff(bool triggerEvent = true)
+    {
+        SetToggleState(false, triggerEvent);
+    }
 }

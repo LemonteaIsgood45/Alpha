@@ -6,7 +6,7 @@ public class HandGestureWeapon : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.instance.isHandGestureMode)
+        if (GameManager.instance.isHandGestureMode && !GameManager.instance.IsSettingUIOn)
         {
             var g = GestureReceiver.Instance;
             if (g.Shooting)

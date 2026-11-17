@@ -5,6 +5,8 @@ public class Player : MonoBehaviour
     Damageable damageable;
     InvincibleEnable invincibleEnable;
 
+    [SerializeField] private LayerMask _damageCollideLayer;
+
     private void Awake()
     {
         damageable = GetComponent<Damageable>();
@@ -13,7 +15,7 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle"))
+        if ((_damageCollideLayer.value & (1 << collision.gameObject.layer)) != 0)
         {
             if (damageable.isInvulnerable) return;
             Debug.Log("take Damage");

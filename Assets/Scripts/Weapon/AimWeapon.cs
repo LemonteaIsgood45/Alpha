@@ -67,7 +67,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
 
     private void OnAttack(InputValue value)
     {
-        if (_isActive && _currentCoolDown <= 0)
+        if (_isActive && _currentCoolDown <= 0 && !GameManager.instance.IsSettingUIOn)
         {
             HandleShooting();
             _currentCoolDown = _coolDown;
@@ -76,6 +76,8 @@ public class AimWeapon : MonoBehaviour, IWeapon
 
     private void Update()
     {
+        UpdateCursorState();
+
         if (_isActive)
         {
             if (GameManager.instance.isHandGestureMode) HandleWeaponRotationHandGesture();
@@ -110,6 +112,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
         Debug.Log($"This {name} weapon is activated");
         _isActive = true;
         ResetRotation();
+        UpdateCursorState();
     }
 
     public virtual void DeActive()
@@ -117,6 +120,16 @@ public class AimWeapon : MonoBehaviour, IWeapon
         Debug.Log($"This {name} weapon is deactivated");
         _isActive = false;
         ResetRotation();
+
+        UpdateCursorState();
+    }
+
+    public void UpdateCursorState()
+    {
+        bool shouldHideCursor = _isActive && !GameManager.instance.IsSettingUIOn;
+
+        Cursor.lockState = shouldHideCursor ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !_isActive && !shouldHideCursor;
     }
 
     public void OnActive(bool value)

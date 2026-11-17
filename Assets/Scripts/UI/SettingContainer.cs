@@ -18,6 +18,8 @@ public class SettingContainer : MonoBehaviour
         {
             FadeInAndEnable();
         }
+
+        UpdateManager();
     }
 
     private void OnEnable()
@@ -60,6 +62,7 @@ public class SettingContainer : MonoBehaviour
         }
 
         _isEnable = !_isEnable;
+        UpdateManager();
     }
 
     public void Close()
@@ -68,6 +71,15 @@ public class SettingContainer : MonoBehaviour
         {
             FadeOutAndDisable();
             _isEnable = false;
+        }
+        UpdateManager();
+    }
+
+    private void UpdateManager()
+    {
+        if (GameManager.instance != null)
+        {
+            GameManager.instance.IsSettingUIOn = _isEnable;
         }
     }
 

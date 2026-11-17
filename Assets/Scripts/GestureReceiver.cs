@@ -86,8 +86,6 @@ public class GestureReceiver : MonoBehaviour
             MoveX = MoveY = 0;
             Shooting = false;
         }
-
-        Cursor.visible = !Shooting;
     }
 
     void OnDestroy()

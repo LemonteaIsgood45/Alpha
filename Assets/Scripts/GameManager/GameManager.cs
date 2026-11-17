@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public int totalTunnelSectionLoaded = 10; 
 
     public bool isHandGestureMode = false;
+    public bool IsSettingUIOn;
     private void Awake()
     {
         if (instance != null && instance != this)
