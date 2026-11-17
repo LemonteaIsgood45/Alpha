@@ -38,27 +38,17 @@ public class SettingContainer : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (_isEnable)
-        {
-            Time.timeScale = 0f;
-        }
-        else
-        {
-            Time.timeScale = 1f;
-        }
-    }
-
     private void OnSetting()
     {
         if (_isEnable)
         {
             FadeOutAndDisable();
+            Time.timeScale = 1f;
         }
         else
         {
             FadeInAndEnable();
+            Time.timeScale = 0f;
         }
 
         _isEnable = !_isEnable;
