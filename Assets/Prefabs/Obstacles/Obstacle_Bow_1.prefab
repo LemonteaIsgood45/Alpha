@@ -464,10 +464,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8380157826906577798, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -7271449666460269675, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: -6902573867230041995, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ce83a578d741934f95c9e83c5c10fcc, type: 2}
     - target: {fileID: 919132149155446097, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
       propertyPath: m_Name
       value: Obstacle_Bow_1
@@ -476,6 +484,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 2355982399387309400, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ce42b8adb02831498e4aa452b92ce43, type: 2}
     - target: {fileID: 2800250516343163423, guid: c572e9fdc4ef9494fa63cbb7b17a94a7, type: 3}
       propertyPath: m_Layer
       value: 11
