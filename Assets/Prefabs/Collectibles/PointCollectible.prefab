@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointCollectible
   point: 100
+  _onReturnToPool: {fileID: 11400000, guid: e9e9281e0ef62334dbc730389296c939, type: 2}
 --- !u!33 &6978253104183418707
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -124,5 +125,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.1951022, y: 1.1951021, z: 1.1951022}
+  m_Size: {x: 3, y: 3, z: 3}
   m_Center: {x: 0, y: 0, z: 0}

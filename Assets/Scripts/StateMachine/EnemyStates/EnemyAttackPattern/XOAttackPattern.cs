@@ -46,7 +46,6 @@ public class XOAttackPattern : EnemyAttackPattern
 
     public override void StopPattern()
     {
-
         IsFinished = true;
     }
 

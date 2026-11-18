@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2687165151687145273
 Transform:
   m_ObjectHideFlags: 0
@@ -56,6 +56,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthCollectible
   _onCollected: {fileID: 11400000, guid: 4e6f3897d2da9f84d95c1e042661a1be, type: 2}
+  _onReturnToPool: {fileID: 11400000, guid: 7578b5e98f06c384880164edf4802e28, type: 2}
   _health: 1
   _collectLayer:
     serializedVersion: 2
@@ -128,5 +129,5 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 3
   m_Center: {x: 0, y: 0, z: 0}

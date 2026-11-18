@@ -3,13 +3,19 @@ using UnityEngine;
 
 public class PointMultiplierColiectible : Collectible
 {
-    //maybe set this to be scriptable
+    [SerializeField] private GameObjectEventChannelSO _onReturnToPool;
     [SerializeField] private float multiplier;
     [SerializeField] private float duration;
 
     public override void OnCollect()
     {
         ScoreManager.instance.ApplyTemporaryMultiplier(multiplier, duration);
+
+        if (_onReturnToPool != null)
+        {
+            _onReturnToPool.RaiseEvent(gameObject);
+        }
+
         gameObject.SetActive(false);
     }
 

@@ -89,9 +89,6 @@ public class BasicEnemy : BaseEnemy, IDamageable
         At(enemyHoveringState, enemyAttackState, new FuncPredicate(() => _isAttacking == true));
         At(enemyAttackState, enemyHoveringState, new FuncPredicate(() => _isAttacking == false));
 
-        //At(enemyHoveringState, moveBetweenNavPoints, new FuncPredicate(() => _isSwitchingNavPoint == true));
-        //At(moveBetweenNavPoints, enemyHoveringState, new FuncPredicate(() => _isSwitchingNavPoint == false));
-
         Any(moveTowardNavPoint, new FuncPredicate(() => _currentHealth > 0 && (Vector3.Distance(transform.position, CurrentNavPoint.position) >= _arrivalThreshold + _hoveringRange || _isSwitchingNavPoint)));
         Any(enemyDeateSequence, new FuncPredicate(() => _currentHealth <= 0));
 
@@ -101,7 +98,6 @@ public class BasicEnemy : BaseEnemy, IDamageable
         _deathState = enemyDeateSequence;
         _attackState = enemyAttackState;
         _moveTowardNavPoint = moveTowardNavPoint;
-        //_moveBetweenNavPoints = moveBetweenNavPoints;
         _hoveringState = enemyHoveringState;
 
         // things
@@ -110,13 +106,6 @@ public class BasicEnemy : BaseEnemy, IDamageable
             _isAttacking = false;
             _attackTimer = _timeBetweenAttacks;
         };
-
-        //_moveBetweenNavPoints.OnSwitchingNavPointEnded += () =>
-        //{
-        //    _isSwitchingNavPoint = false;
-        //    _switchingTimer = 2f;
-        //    Debug.Log("Switching back to hovering");
-        //};
 
         _moveTowardNavPoint.OnComplete += () =>
         {
@@ -160,8 +149,8 @@ public class BasicEnemy : BaseEnemy, IDamageable
     {
         _stateMachine.Update();
 
-        HandleAttackTimer();
-        HandleSwitchingTimer();
+        //HandleAttackTimer();
+        //HandleSwitchingTimer();
     }
 
     private void FixedUpdate()
@@ -218,9 +207,8 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (_stateMachine.GetCurrentState() == (IState)_deathState)
+        if (_currentHealth <= 0 && _stateMachine.GetCurrentState() == (IState)_deathState)
         {
-            Debug.Log("Contact!");
             _deathState.HandleCollision(collision);
         }
     }
@@ -244,4 +232,8 @@ public class BasicEnemy : BaseEnemy, IDamageable
         Gizmos.DrawSphere(CurrentNavPoint.position, _arrivalThreshold + _hoveringRange);
     }
 
+    public override void SelfDestruct()
+    {
+        _currentHealth = 0;
+    }
 }

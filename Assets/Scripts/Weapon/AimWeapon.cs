@@ -26,8 +26,6 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private float _gestureSmoothing = 15f;
 
     [Header("Hand Gesture Tuning")]
-    [SerializeField] private float _aimGainX = 5f;
-    [SerializeField] private float _aimGainY = 7f;
     [SerializeField] private float _jitterDeadzone = 0.4f;
     [SerializeField] private float _slowSmoothing = 4f; 
     [SerializeField] private float _fastSmoothing = 25f; 

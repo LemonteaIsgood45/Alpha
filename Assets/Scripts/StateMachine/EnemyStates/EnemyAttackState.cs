@@ -148,8 +148,30 @@ public class EnemyAttackState : BaseEnemyState
     public void SetAttackPattern(EnemyAttackPattern pattern, EnemyAttackPatternConfig config)
     {
         _currentAttackPattern?.StopPattern();
-        _currentAttackPattern = pattern;
-        _currentAttackPattern.Initialize(config);
+        if (pattern == null && config == null)
+        {
+            SetRandomAttackPattern();
+            return;
+        }
+
+        if (pattern != null)
+        {
+            _currentAttackPattern = pattern;
+        }
+        else
+        {
+            int index = Random.Range(0, _availablePatterns.Count);
+            _currentAttackPattern = _availablePatterns[index];
+        }
+
+        if (config != null)
+        {
+            _currentAttackPattern.Initialize(config);
+        }
+        else
+        {
+            SetAttackPatternConfig(pattern);
+        }
     }
 
     private void SetRandomAttackPattern()
@@ -172,6 +194,50 @@ public class EnemyAttackState : BaseEnemyState
                 break;
             case WallAttackPattern wall:
                 wall.Initialize(new WallAttackPatternConfig { Angle = Random.Range(0, 360)});
+                break;
+
+            case FollowAttackPattern follow:
+                follow.Initialize(new FollowAttackPatternConfig
+                {
+                    NumberOfAttack = Random.Range(2, 6),
+                    Interval = 0.2f,
+                    TargetTransform = _playerTransform
+                });
+                break;
+
+            default:
+                _currentAttackPattern.Initialize();
+                break;
+        }
+    }
+
+    private void SetAttackPatternConfig(EnemyAttackPattern pattern)
+    {
+        var matchingPattern = _availablePatterns.Find(p => p.GetType() == pattern.GetType());
+
+        if (matchingPattern != null)
+        {
+            _currentAttackPattern = matchingPattern;
+        }
+        else
+        {
+            _currentAttackPattern = pattern;
+        }
+        switch (_currentAttackPattern)
+        {
+            case LineAttackPattern line:
+                line.Initialize(RandomLineAttackConfig());
+                break;
+
+            case ZigZagAttackPattern zigzag:
+                zigzag.Initialize(RandomZigZagAttackConfig());
+                break;
+
+            case XOAttackPattern xo:
+                xo.Initialize(RandomXOAttackConfig());
+                break;
+            case WallAttackPattern wall:
+                wall.Initialize(new WallAttackPatternConfig { Angle = Random.Range(0, 360) });
                 break;
 
             case FollowAttackPattern follow:

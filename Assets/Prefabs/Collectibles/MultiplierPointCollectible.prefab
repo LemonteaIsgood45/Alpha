@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295e28ca80d6f2148b0f892485b2fcff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointMultiplierColiectible
+  _onReturnToPool: {fileID: 11400000, guid: 46e70b7e93e08ad4a9b7a434a39b860e, type: 2}
   multiplier: 2
   duration: 10
 --- !u!33 &7559997645042561691
@@ -125,5 +126,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 3, y: 3, z: 3}
   m_Center: {x: 0, y: 0, z: 0}

@@ -23,8 +23,10 @@ public class ScoreManager : MonoBehaviour
 
     }
 
-    [SerializeField] public float baseScoreIncreaseRate = 100f;
-    // maybe overflow, planning to do crazy stuff
+    [SerializeField] public float baseScoreIncreaseRate = 10f;
+    [SerializeField] private GameObjectEventChannelSO _onEnemyDeath;
+    [SerializeField] private float _enemyScore = 1000f;
+
     private float multiplier = 1f;
 
     public event Action<float> onMultiplierChange;
@@ -40,6 +42,22 @@ public class ScoreManager : MonoBehaviour
         }
         instance = this;
         sessionScoreBreakdown = new ScoreBreakdown();
+    }
+
+    private void OnEnable()
+    {
+        if (_onEnemyDeath != null)
+        {
+            _onEnemyDeath.OnEventRaised += OnEnemyDeath;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (_onEnemyDeath != null)
+        {
+            _onEnemyDeath.OnEventRaised -= OnEnemyDeath;
+        }
     }
 
     public float GetScore()
@@ -100,5 +118,10 @@ public class ScoreManager : MonoBehaviour
     public ScoreBreakdown GetScoreBreakdown()
     {
         return sessionScoreBreakdown;
+    }
+
+    private void OnEnemyDeath(GameObject gameObject)
+    {
+        AddScore(_enemyScore, ScoreSource.EnemyKill);
     }
 }

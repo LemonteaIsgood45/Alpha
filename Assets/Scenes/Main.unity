@@ -390,6 +390,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
   _amountToCreate: 20
   PoolObject: {fileID: 314866511962699190, guid: c45e32a84786c974fb996ef650de86f9, type: 3}
+--- !u!1 &183253761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183253762}
+  - component: {fileID: 183253763}
+  m_Layer: 0
+  m_Name: healthPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &183253762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183253761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1880339526}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &183253763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183253761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 10
+  PoolObject: {fileID: 8486690998998239882, guid: ffe20aa1a4f16d7428541d5f0355d49b, type: 3}
 --- !u!1 &201176558
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,6 +854,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   baseScoreIncreaseRate: 100
+  _onEnemyDeath: {fileID: 0}
+  _enemyScore: 1000
 --- !u!1001 &366882432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2281,6 +2329,7 @@ Transform:
   - {fileID: 1585570489}
   - {fileID: 1604759124}
   - {fileID: 398699134}
+  - {fileID: 1880339526}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &752278172
@@ -4784,6 +4833,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1452844784}
   m_CullTransparentMesh: 1
+--- !u!1 &1462352150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1462352151}
+  - component: {fileID: 1462352152}
+  m_Layer: 0
+  m_Name: ShieldPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1462352151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462352150}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1880339526}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1462352152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462352150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 10
+  PoolObject: {fileID: 6667478719099818334, guid: 38ee3f5ed1fccdc41b33f9d9e66978ed, type: 3}
 --- !u!1 &1468882413
 GameObject:
   m_ObjectHideFlags: 0
@@ -5580,6 +5675,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1690860204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1690860205}
+  - component: {fileID: 1690860206}
+  m_Layer: 0
+  m_Name: MultiplierPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1690860205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690860204}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1880339526}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1690860206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690860204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 10
+  PoolObject: {fileID: 3157734986190438152, guid: ae5ff12127b71d74d9b1ed69c527a011, type: 3}
 --- !u!1 &1695673796
 GameObject:
   m_ObjectHideFlags: 0
@@ -5935,6 +6076,87 @@ MonoBehaviour:
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
   FollowOffset: {x: 0, y: 0, z: -10}
+--- !u!1 &1880339525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1880339526}
+  m_Layer: 0
+  m_Name: CollectiblePools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1880339526
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880339525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1462352151}
+  - {fileID: 183253762}
+  - {fileID: 1903644152}
+  - {fileID: 1690860205}
+  m_Father: {fileID: 727376457}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1903644151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1903644152}
+  - component: {fileID: 1903644153}
+  m_Layer: 0
+  m_Name: CoinPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1903644152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903644151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1880339526}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1903644153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903644151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 150
+  PoolObject: {fileID: 8197445874602675021, guid: d36844210001cc74fbab94ec477904aa, type: 3}
 --- !u!1 &1925759627
 GameObject:
   m_ObjectHideFlags: 0
@@ -6145,6 +6367,7 @@ GameObject:
   - component: {fileID: 2063824652}
   - component: {fileID: 2063824651}
   - component: {fileID: 2063824653}
+  - component: {fileID: 2063824654}
   m_Layer: 0
   m_Name: TunnelRunner
   m_TagString: Untagged
@@ -6166,9 +6389,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _tunnelPool: {fileID: 1585570490}
   _configurableObstaclePool: {fileID: 398699135}
+  _enemyPool: {fileID: 2063824654}
+  _shieldCollectiblePool: {fileID: 1462352152}
+  _healthCollectiblePool: {fileID: 183253763}
+  _coinCollectiblePool: {fileID: 1903644153}
+  _multiplierCollectiblePool: {fileID: 1690860206}
   _maxWaitingObstacleSpawnStrategy: 5
   _speed: 50
   _spawnPoint: {fileID: 0}
+  _onDeathChannel: {fileID: 11400000, guid: ef5fbef55ba6d7c46b2f7f94d0444195, type: 2}
+  _onReturnShieldCollectible: {fileID: 11400000, guid: 8bcc4b447d3af58458daa87bdb511a01, type: 2}
+  _onReturnHealthCollectible: {fileID: 11400000, guid: 7578b5e98f06c384880164edf4802e28, type: 2}
+  _onReturnCoinCollectible: {fileID: 11400000, guid: e9e9281e0ef62334dbc730389296c939, type: 2}
+  _onReturnMultiplierCollectible: {fileID: 11400000, guid: 46e70b7e93e08ad4a9b7a434a39b860e, type: 2}
+  _collectibleSpawnCenter: {x: 0, y: 0, z: 200}
+  _collectibleSpawnRadius: 8
+  _minCollectibleInterval: 3
+  _maxCollectibleInterval: 8
+  _minCoinInterval: 4
+  _maxCoinInterval: 10
+  _minCoinCount: 10
+  _maxCoinCount: 20
+  _coinSpacing: 10
+  _zigZagAmplitude: 3
+  _curveAmplitude: 4
+  _minDifficulty: 0.5
+  _maxDifficulty: 1.75
+  _maxDifficultyScore: 100000
+  _difficultyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.6079736
+      outSlope: 3.6079736
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.019337017
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.3568436
+      outSlope: 1.3568436
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.02693373
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _speedInfluence: 0.75
+  _difficultyStep: 0.05
+  _maxDifficultyChangePerSecond: 0.02
+  _easyAttackInterval: 3
+  _hardAttackInterval: 2
 --- !u!4 &2063824652
 Transform:
   m_ObjectHideFlags: 0
@@ -6199,7 +6475,21 @@ MonoBehaviour:
   bendStart: 50
   maxHorizontal: 0.003
   maxVertical: 0.002
-  speed: 0.15
+  speed: 0.05
+--- !u!114 &2063824654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063824650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20c948a6538cbb499e4da7a91bfe7f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _amountToCreate: 10
+  PoolObject: {fileID: 7053304070067067870, guid: c61466a65f8fef54296754832c790a5e, type: 3}
 --- !u!1001 &2138522120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6661,6 +6951,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1670753239}
     - target: {fileID: 2404230340417964359, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
+      propertyPath: moveSpeed
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404230340417964359, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: _cameraFollowObject
       value: 
       objectReference: {fileID: 244056595}
@@ -6674,11 +6968,15 @@ PrefabInstance:
       objectReference: {fileID: 1804416997}
     - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: m_Size.x
-      value: 1.0703529
+      value: 0.49726182
       objectReference: {fileID: 0}
     - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: m_Size.y
-      value: 0.3267519
+      value: 0.5267043
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
+      propertyPath: m_Size.z
+      value: 0.859323
       objectReference: {fileID: 0}
     - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: m_Center.x
@@ -6686,7 +6984,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: m_Center.y
-      value: 0.24243677
+      value: 0.25012726
+      objectReference: {fileID: 0}
+    - target: {fileID: 6315893119798893268, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
+      propertyPath: m_Center.z
+      value: 0.015426338
       objectReference: {fileID: 0}
     - target: {fileID: 8145082914558877448, guid: b0769d6e42be5c34f82dcdedec6d28a8, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
