@@ -6,7 +6,6 @@ public class EnemyDeathSquenceState : BaseEnemyState
 {
     private readonly Rigidbody _rb;
     private readonly ParticleSystem _smokeTrailPrefab;
-    private readonly GameObject _explosionEffectPrefab;
     private readonly float _crashTorque;
     private readonly float _downwardForce;
 
@@ -18,20 +17,22 @@ public class EnemyDeathSquenceState : BaseEnemyState
     private Coroutine _deathCoroutine;
     private bool _hasExploded = false;
     private readonly GameObjectEventChannelSO _onDeathEvent;
+    private readonly Vector3EventChannelSO _onExploded;
+    private ParticleSystem _smokeClone;
 
     public EnemyDeathSquenceState(
         BaseEnemy enemy,
         Animator animator,
         ParticleSystem smokeTrailPrefab,
-        GameObject explosionEffectPrefab,
         GameObjectEventChannelSO onDeathEvent = null,
+        Vector3EventChannelSO onExplode = null,
         float crashTorque = 10f,
         float downwardForce = 15f) : base(enemy, animator)
     {
         _rb = enemy.GetComponent<Rigidbody>();
         _smokeTrailPrefab = smokeTrailPrefab;
-        _explosionEffectPrefab = explosionEffectPrefab;
         _onDeathEvent = onDeathEvent;
+        _onExploded = onExplode;
         _crashTorque = crashTorque;
         _downwardForce = downwardForce;
     }
@@ -53,7 +54,9 @@ public class EnemyDeathSquenceState : BaseEnemyState
 
         if (_smokeTrailPrefab != null)
         {
-            // stuff with smoke trail
+            _smokeClone = Object.Instantiate(_smokeTrailPrefab, enemy.transform.position, Quaternion.identity);
+            _smokeClone.gameObject.transform.SetParent(enemy.transform);
+            _smokeClone.Play();
         }
 
         float wobbleElapsedTime = 0f;
@@ -118,17 +121,17 @@ public class EnemyDeathSquenceState : BaseEnemyState
 
     private void Explode(Vector3 contactPoint)
     {
-        if (_explosionEffectPrefab != null)
+        if (_onExploded != null)
         {
-            Object.Instantiate(_explosionEffectPrefab, contactPoint, Quaternion.identity);
+            _onExploded.RaiseEvent(contactPoint);
         }
 
-        if (_spawnedSmokeTrail != null)
+        if (_smokeClone != null)
         {
-            _spawnedSmokeTrail.transform.SetParent(null);
-            var main = _spawnedSmokeTrail.main;
+            _smokeClone.transform.SetParent(null);
+            var main = _smokeClone.main;
             main.stopAction = ParticleSystemStopAction.Destroy;
-            _spawnedSmokeTrail.Stop();
+            _smokeClone.Stop();
         }
 
         if (_deathCoroutine != null)

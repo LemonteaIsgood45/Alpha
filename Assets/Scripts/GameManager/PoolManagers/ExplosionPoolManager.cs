@@ -6,6 +6,8 @@ public class ExplosionPoolManager : MonoBehaviour
 {
     [SerializeField] private List<Vector3EventChannelSO> _explosionVector3EventChannels;
     [SerializeField] private ObjectPool _explosionPool;
+    [SerializeField] private AudioClip _explosionAudio;
+    [SerializeField] private float _volume = 0.6f;
     private float duration = 0; 
 
     private void OnEnable()
@@ -37,6 +39,7 @@ public class ExplosionPoolManager : MonoBehaviour
         var explosion = _explosionPool.GetObject();
         explosion.transform.position = position;
         explosion.SetActive(true);
+        AudioManager.instance.PlaySoundFXClip(_explosionAudio, explosion.transform, _volume);
         StartCoroutine(ReturnRoutine(duration, explosion));
     }
 

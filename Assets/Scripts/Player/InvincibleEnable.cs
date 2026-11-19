@@ -160,7 +160,5 @@ public class InvincibleEnable : MonoBehaviour
 
         if (_shieldObject != null)
             _shieldObject.SetActive(false);
-
-        Debug.Log("Exit invincible");
     }
 }

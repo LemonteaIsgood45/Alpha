@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 public class GestureWaitingScreen : MonoBehaviour
 {
-    [SerializeField] private GameObject _panel;          // full-screen panel
+    [SerializeField] private GameObject _panel;
     [SerializeField] private TMP_Text _label;
     [SerializeField] private GestureProcessLauncher _launcher;
     [SerializeField] private GestureReceiver _receiver;
@@ -18,10 +18,16 @@ public class GestureWaitingScreen : MonoBehaviour
 
     private Coroutine _routine;
     private float _prevTimeScale = 1f;
+    private bool _holdingPause;
 
     void Awake()
     {
         if (_panel != null) _panel.SetActive(false);
+    }
+
+    void OnDisable()
+    {
+        Hide();
     }
 
     public void Begin()
@@ -87,16 +93,23 @@ public class GestureWaitingScreen : MonoBehaviour
     void Show()
     {
         if (_panel != null) _panel.SetActive(true);
-        if (_pauseWhileWaiting)
+
+        if (_pauseWhileWaiting && !_holdingPause)
         {
             _prevTimeScale = Time.timeScale;
             Time.timeScale = 0f;
+            _holdingPause = true;
         }
     }
 
     void Hide()
     {
         if (_panel != null) _panel.SetActive(false);
-        if (_pauseWhileWaiting) Time.timeScale = _prevTimeScale;
+
+        if (_holdingPause)
+        {
+            Time.timeScale = _prevTimeScale;
+            _holdingPause = false;
+        }
     }
 }

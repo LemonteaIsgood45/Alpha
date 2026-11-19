@@ -38,7 +38,7 @@ public class Damageable : MonoBehaviour
 
         if (isInvulnerable)
         {
-            return ;
+            return;
         }
 
         playerHealthData.ApplyChange(-damage);
@@ -49,6 +49,5 @@ public class Damageable : MonoBehaviour
     public void Heal(float amount)
     {
         playerHealthData.ApplyChange((int)amount);
-        Debug.Log("healed");
     }
 }

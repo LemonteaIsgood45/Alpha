@@ -45,6 +45,7 @@ public class DeathMenu : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
+        Debug.Log("3");
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         playerHealthData.ResetHealth();
         SceneManager.LoadScene(currentSceneIndex);
@@ -53,6 +54,7 @@ public class DeathMenu : MonoBehaviour
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
+        Debug.Log("2");
         SceneManager.LoadScene("MainMenu");
     }
 }

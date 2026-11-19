@@ -24,6 +24,8 @@ public class AudioManager : MonoBehaviour
 
         audioSource.volume = volumn;
 
+        audioSource.spatialBlend = 1f;
+
         audioSource.Play();
 
         float clipLength = audioSource.clip.length;

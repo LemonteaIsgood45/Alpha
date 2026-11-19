@@ -13,6 +13,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private ObjectPool _projectilePool;
     [SerializeField] private GameObject _indicatorPrefab;
     [SerializeField] private float _coolDown = 4;
+    [SerializeField] private float _onAimingTimeScale = 0.1f;
 
     [Header("Audio")]
     [SerializeField] private AudioClip _fireWeapon;
@@ -81,20 +82,17 @@ public class AimWeapon : MonoBehaviour, IWeapon
             if (GameManager.instance.isHandGestureMode) HandleWeaponRotationHandGesture();
             else HandleWeaponRotation();
             HandleAimingRay();
+            //Time.timeScale = _onAimingTimeScale;
         }
         else
         {
             _followObject.position = transform.position + (transform.forward * _maxRange);
+            //Time.timeScale = 1f;
         }
 
         if (_currentCoolDown > 0) _currentCoolDown -= Time.deltaTime;
 
         _lookValue = Vector2.zero;
-    }
-
-    private void FixedUpdate()
-    {
-        HandleAimingRay();
     }
 
     private void LateUpdate()
@@ -107,18 +105,20 @@ public class AimWeapon : MonoBehaviour, IWeapon
 
     public virtual void Active()
     {
-        Debug.Log($"This {name} weapon is activated");
         _isActive = true;
+        Time.timeScale = _onAimingTimeScale;
         ResetRotation();
         UpdateCursorState();
     }
 
     public virtual void DeActive()
     {
-        Debug.Log($"This {name} weapon is deactivated");
         _isActive = false;
+        if (!GameManager.instance.IsSettingUIOn)
+        {
+            Time.timeScale = 1f;
+        }
         ResetRotation();
-
         UpdateCursorState();
     }
 
@@ -172,8 +172,6 @@ public class AimWeapon : MonoBehaviour, IWeapon
             _yaw = Mathf.Lerp(_yaw, targetYaw, t);
             _pitch = Mathf.Lerp(_pitch, targetPitch, t);
         }
-
-        Debug.Log($"target {targetYaw:F0},{targetPitch:F0} | actual {_yaw:F0},{_pitch:F0}");
         _rotation = Quaternion.Euler(_pitch, _yaw, 0f);
     }
 

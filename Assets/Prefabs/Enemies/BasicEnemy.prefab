@@ -79,9 +79,10 @@ MonoBehaviour:
   _arrivalThreshold: 0.1
   _baseSpeed: 40
   _hoveringRange: 2
-  _smokeTrailPrefab: {fileID: 0}
+  _smokeTrailPrefab: {fileID: 1894495701181773592, guid: 2191bdc5a12b9ce4dacbd508b9ba4400, type: 3}
   _explosionEffectPrefab: {fileID: 0}
   _onDeathEventChannelSO: {fileID: 11400000, guid: ef5fbef55ba6d7c46b2f7f94d0444195, type: 2}
+  _onExploded: {fileID: 11400000, guid: e625acf40e48ba6479e227459c7f5550, type: 2}
   SegmentEase:
     serializedVersion: 2
     m_Curve:

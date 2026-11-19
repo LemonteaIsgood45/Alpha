@@ -13,10 +13,11 @@ public class BasicEnemy : BaseEnemy, IDamageable
 
     [Header("Particles")]
     [SerializeField] private ParticleSystem _smokeTrailPrefab;
-    [SerializeField] private GameObject _explosionEffectPrefab;
+    [SerializeField] private ParticleSystem _explosionEffectPrefab;
 
     [Header("SO Channels")]
     [SerializeField] private GameObjectEventChannelSO _onDeathEventChannelSO;
+    [SerializeField] private Vector3EventChannelSO _onExploded;
 
     [Header("Curves")]
     public AnimationCurve SegmentEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -80,7 +81,7 @@ public class BasicEnemy : BaseEnemy, IDamageable
         var enemyHoveringState = new EnemyHoveringState(this, animator, _rb, () => CurrentNavPoint);
         var moveTowardNavPoint = new MoveTowardNavPoint(this, animator, _rb, () => CurrentNavPoint, MoveTowardNavPointSpeedCurve, _baseSpeed, _arrivalThreshold);
         //var moveBetweenNavPoints = new MoveBetweenNavPoints(this, animator, LayerMask, _rb, CurrentNavPoint, SegmentEase, _baseSpeed);
-        var enemyDeateSequence = new EnemyDeathSquenceState(this, animator, _smokeTrailPrefab, _explosionEffectPrefab, _onDeathEventChannelSO);
+        var enemyDeateSequence = new EnemyDeathSquenceState(this, animator, _smokeTrailPrefab, _onDeathEventChannelSO, _onExploded);
         var enemyAttackState = new EnemyAttackState(this, animator, _playerTransform, _basicProjectilePool, _waitingProjectilePool);
         
         // stuff

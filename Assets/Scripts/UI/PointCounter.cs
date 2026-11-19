@@ -75,6 +75,6 @@ public class PointCounter : MonoBehaviour
 
     private void HandleMultiplierChange(float multiplier)
     {
-        multiplierText.text = multiplier.ToString();
+        multiplierText.text = 'x' + multiplier.ToString();
     }
 }

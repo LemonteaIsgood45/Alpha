@@ -44,6 +44,7 @@ public class SettingContainer : MonoBehaviour
         {
             FadeOutAndDisable();
             Time.timeScale = 1f;
+            Debug.Log("4");
         }
         else
         {
@@ -60,6 +61,8 @@ public class SettingContainer : MonoBehaviour
         if (_isEnable)
         {
             FadeOutAndDisable();
+            Time.timeScale = 1f;
+            Debug.Log("5");
             _isEnable = false;
         }
         UpdateManager();

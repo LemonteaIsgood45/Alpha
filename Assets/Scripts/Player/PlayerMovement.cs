@@ -96,7 +96,6 @@ public class PlayerMovement : MonoBehaviour
         {
             var g = GestureReceiver.Instance;
             targetVelocity = new Vector3(g.MoveX * moveSpeed, g.MoveY * moveSpeed, 0f);
-            Debug.Log($"{g.MoveX} {g.MoveY} {g.Shooting}");
         }
         else
         {

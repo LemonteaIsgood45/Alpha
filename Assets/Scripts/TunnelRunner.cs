@@ -287,22 +287,16 @@ public class TunnelRunner : MonoBehaviour
     #region Strategy Initialize
     private void InitSpawnStrategy()
     {
-        // StandardSpiralSpawnStrategy
         InitStandardSpiralSpawnStrategy();
 
-        // StepAngleSpawnStrategy
         InitStepAngleSpawnStrategy();
 
-        // RandomBehaviorStepAngleSpawnStrategy
         InitRandomBehaviorStepAngleSpawnStrategy();
 
-        // AllBehaviorStepAngleSpawnStrategy
         InitAllBehaviorStepAngleSpawnStrategy();
 
-        // FullyRandomSpawnStrategy
         InitFullyRandomSpawnStrategy();
 
-        // EnemySpawnStrategy
         InitEnemySpawnStrategy();
     }
 
