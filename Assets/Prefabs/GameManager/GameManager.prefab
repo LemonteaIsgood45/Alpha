@@ -353,6 +353,7 @@ MonoBehaviour:
   tunnelSpeed: 100
   totalTunnelSectionLoaded: 15
   isHandGestureMode: 0
+  IsSettingUIOn: 0
 --- !u!1 &6873169895171229478
 GameObject:
   m_ObjectHideFlags: 0
@@ -1029,6 +1030,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6588176274331055275, guid: 9cce0c94978ba3342a3fcfe69fe2c152, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6942519337948393089, guid: 9cce0c94978ba3342a3fcfe69fe2c152, type: 3}
+      propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7416662427994206502, guid: 9cce0c94978ba3342a3fcfe69fe2c152, type: 3}

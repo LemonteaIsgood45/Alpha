@@ -19,6 +19,8 @@ public class ScoreSummery : MonoBehaviour
     private void OnEnable()
     {
         var breakdown = ScoreManager.instance.GetScoreBreakdown();
+        ScoreManager.instance.OnGameOver();
+        ScoreManager.instance.ResetSession();
         if (totalScore != null)
         {
             totalScore.text = ((int)breakdown.finalScore).ToString(formatString);

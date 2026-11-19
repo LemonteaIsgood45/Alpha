@@ -1,6 +1,6 @@
-using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum ScoreSource
 {
@@ -18,9 +18,8 @@ public class ScoreManager : MonoBehaviour
         public float finalScore;
         public float passiveScore;
         public float coinScore;
-        public float bonusScore;
         public float enemyScore;
-
+        public float bonusScore;
     }
 
     [SerializeField] public float baseScoreIncreaseRate = 10f;
@@ -28,16 +27,17 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private float _enemyScore = 1000f;
 
     private float multiplier = 1f;
+    private Coroutine multiplierCoroutine;
 
-    public event Action<float> onMultiplierChange;
+    public event UnityAction<float> onMultiplierChange;
 
-    ScoreBreakdown sessionScoreBreakdown;
+    private ScoreBreakdown sessionScoreBreakdown;
 
     private void Awake()
     {
         if (instance != null && instance != this)
         {
-            Destroy(instance);
+            Destroy(gameObject);
             return;
         }
         instance = this;
@@ -76,14 +76,18 @@ public class ScoreManager : MonoBehaviour
         {
             case ScoreSource.PassiveDistance:
                 sessionScoreBreakdown.passiveScore += point;
-                sessionScoreBreakdown.bonusScore += point * multiplier - point;
                 break;
             case ScoreSource.Coin:
                 sessionScoreBreakdown.coinScore += point;
                 break;
-                // Add other cases as needed
+            case ScoreSource.EnemyKill:
+                sessionScoreBreakdown.enemyScore += point;
+                break;
         }
-        sessionScoreBreakdown.finalScore += point * multiplier;
+
+        float gained = point * multiplier;
+        sessionScoreBreakdown.bonusScore += gained - point;
+        sessionScoreBreakdown.finalScore += gained;
     }
 
     public void DeductScore(float point)
@@ -105,13 +109,29 @@ public class ScoreManager : MonoBehaviour
 
     public void ApplyTemporaryMultiplier(float multiplier, float duration)
     {
-        StartCoroutine(MultiplierRoutine(multiplier, duration));
+        if (multiplierCoroutine != null)
+        {
+            StopCoroutine(multiplierCoroutine);
+        }
+        multiplierCoroutine = StartCoroutine(MultiplierRoutine(multiplier, duration));
     }
 
     private IEnumerator MultiplierRoutine(float multiplier, float duration)
     {
         SetMultiplier(multiplier);
         yield return new WaitForSeconds(duration);
+        ResetMultiplier();
+        multiplierCoroutine = null;
+    }
+
+    public void ResetSession()
+    {
+        if (multiplierCoroutine != null)
+        {
+            StopCoroutine(multiplierCoroutine);
+            multiplierCoroutine = null;
+        }
+        sessionScoreBreakdown = new ScoreBreakdown();
         ResetMultiplier();
     }
 
@@ -123,5 +143,14 @@ public class ScoreManager : MonoBehaviour
     private void OnEnemyDeath(GameObject gameObject)
     {
         AddScore(_enemyScore, ScoreSource.EnemyKill);
+    }
+
+    public void OnGameOver()
+    {
+        int finalScore = Mathf.FloorToInt(ScoreManager.instance.GetScore());
+        var hs = Object.FindAnyObjectByType<HighScoreManager>();
+
+        if (hs.IsHighScore(finalScore))
+            hs.AddScore("Player", finalScore);
     }
 }
