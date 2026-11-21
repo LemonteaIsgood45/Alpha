@@ -4,9 +4,11 @@ using System.Collections.Generic;
 
 public class AimWeapon : MonoBehaviour, IWeapon
 {
-    [Header("Weapon")]
+    [Header("Event Channels")]
     [SerializeField] private BoolEventChannelSO _activeEventChannel;
     [SerializeField] private GameObjectEventChannelSO _gameObjectEventChannel;
+    [SerializeField] private VoidEventChannelSO _onPlayerDeath;
+    [Header("Weapon")]
     [SerializeField] private Animator _animator;
     [SerializeField] private Transform _followObject;
     [SerializeField] private Transform _muzzle;
@@ -32,6 +34,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
     [SerializeField] private float _fastSmoothing = 25f; 
     [SerializeField] private float _fastDistance = 10f;
 
+    [SerializeField] private Health playerHealthData;
     public LayerMask RaycastLayerMask;
     private float _pitch = 0f;
     private float _yaw = 0f;
@@ -39,17 +42,20 @@ public class AimWeapon : MonoBehaviour, IWeapon
     private Vector2 _lookValue;
     private Quaternion _rotation = new Quaternion();
     private float _currentCoolDown;
+    private bool _isPlayerDead; 
 
     private void OnEnable()
     {
         _activeEventChannel.OnEventRaised += OnActive;
         _gameObjectEventChannel.OnEventRaised += HanddleRecycleProjectile;
+        _onPlayerDeath.OnEventRaised += OnDeath;
     }
 
     private void OnDisable()
     {
         _activeEventChannel.OnEventRaised -= OnActive;
         _gameObjectEventChannel.OnEventRaised -= HanddleRecycleProjectile;
+        _onPlayerDeath.OnEventRaised -= OnDeath;
     }
 
     private void OnLook(InputValue value)
@@ -114,7 +120,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
     public virtual void DeActive()
     {
         _isActive = false;
-        if (!GameManager.instance.IsSettingUIOn)
+        if (!GameManager.instance.IsSettingUIOn && !_isPlayerDead && playerHealthData.currentHealth > 0)
         {
             Time.timeScale = 1f;
             Debug.Log("TimeScale = 1 here");
@@ -220,6 +226,11 @@ public class AimWeapon : MonoBehaviour, IWeapon
         projectile.SetActive(true);
         AudioManager.instance.PlaySoundFXClip(_fireWeapon, this.transform, _fireVolume);
         // Maybe do the shooting here to pass parameters into the projectile
+    }
+
+    private void OnDeath()
+    {
+        _isPlayerDead = true;
     }
 
     private void HanddleRecycleProjectile(GameObject gameObject)

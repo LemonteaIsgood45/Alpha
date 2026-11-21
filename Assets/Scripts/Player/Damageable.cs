@@ -5,6 +5,7 @@ public class Damageable : MonoBehaviour
     [SerializeField] Health playerHealthData;
     [SerializeField] private FloatEventChannelSO _onCollectHealth;
     [SerializeField] private VoidEventChannelSO _onPlayerTakeDamage;
+    [SerializeField] private VoidEventChannelSO _onPlayerDeath;
 
     public bool isInvulnerable = false;
 
@@ -26,6 +27,17 @@ public class Damageable : MonoBehaviour
         if (_onCollectHealth != null)
         {
             _onCollectHealth.OnEventRaised -= Heal;
+        }
+    }
+
+    private void Update()
+    {
+        if (playerHealthData != null && _onPlayerDeath != null)
+        {
+            if (playerHealthData.currentHealth <= 0)
+            {
+                _onPlayerDeath.RaiseEvent();
+            }
         }
     }
 

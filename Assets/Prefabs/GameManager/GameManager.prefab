@@ -1006,7 +1006,7 @@ PrefabInstance:
       objectReference: {fileID: 5385994819899974382}
     - target: {fileID: 5941491275097263863, guid: 9cce0c94978ba3342a3fcfe69fe2c152, type: 3}
       propertyPath: m_Alpha
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6401596586597779496, guid: 9cce0c94978ba3342a3fcfe69fe2c152, type: 3}
       propertyPath: m_AnchorMax.y

@@ -1478,7 +1478,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_Spacing: 10
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
@@ -1518,10 +1518,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565842260157693346, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1250370875400766400, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
-      propertyPath: _pauseWhileWaiting
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1268625150842972149, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
@@ -1702,6 +1698,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7413399718167396286, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8068236646898779618, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
+      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8718577574069301962, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
