@@ -542,7 +542,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb4dad2c6b49ed4188af4ed6a9c6611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _musics: []
+  _musics:
+  - {fileID: 8300000, guid: 404735f0ec9ce7f488166f6038571e81, type: 3}
+  - {fileID: 8300000, guid: 8a6c1a225be3fd24a9206ef01b810dd3, type: 3}
+  - {fileID: 8300000, guid: 0e11c301cee8321439f021e469a00a31, type: 3}
+  - {fileID: 8300000, guid: f8c347b2daea60242984527b8aeb13b1, type: 3}
   _musicSource: {fileID: 6656739011650657262}
 --- !u!1 &7567613533678802595
 GameObject:
@@ -764,7 +768,7 @@ MonoBehaviour:
   _launcher: {fileID: 7585109014976391463}
   _receiver: {fileID: 4402631771610273015}
   _timeoutSeconds: 15
-  _pauseWhileWaiting: 1
+  _pauseWhileWaiting: 0
   OnFailed:
     m_PersistentCalls:
       m_Calls:

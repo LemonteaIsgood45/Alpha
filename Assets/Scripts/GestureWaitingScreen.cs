@@ -84,6 +84,7 @@ public class GestureWaitingScreen : MonoBehaviour
     {
         _label.text = message;
         yield return new WaitForSecondsRealtime(2.5f);
+        Debug.Log("this called 1");
         _routine = null;
         Hide();
         _launcher.StopGesture();
@@ -110,6 +111,7 @@ public class GestureWaitingScreen : MonoBehaviour
         {
             Time.timeScale = _prevTimeScale;
             _holdingPause = false;
+            Debug.Log("THIS CALLED");
         }
     }
 }

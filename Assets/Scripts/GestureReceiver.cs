@@ -38,12 +38,14 @@ public class GestureReceiver : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this) return;
         Instance = this;
         Application.runInBackground = true;
     }
 
     void Start()
     {
+        Debug.Log($"GestureReceiver Start on '{name}' (root: '{transform.root.name}'), isInstance={Instance == this}", this);
         client = new UdpClient(Port);
         running = true;
         thread = new Thread(Listen) { IsBackground = true };

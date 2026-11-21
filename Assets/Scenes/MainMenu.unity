@@ -1520,6 +1520,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1250370875400766400, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
+      propertyPath: _pauseWhileWaiting
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1268625150842972149, guid: 2296f2a2f246f3e4abe0be407a04c8d3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

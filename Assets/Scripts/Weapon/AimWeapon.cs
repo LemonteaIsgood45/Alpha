@@ -117,6 +117,7 @@ public class AimWeapon : MonoBehaviour, IWeapon
         if (!GameManager.instance.IsSettingUIOn)
         {
             Time.timeScale = 1f;
+            Debug.Log("TimeScale = 1 here");
         }
         ResetRotation();
         UpdateCursorState();
