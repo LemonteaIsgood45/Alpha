@@ -6320,6 +6320,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fed846be4eb12914c90d0a297349a621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _strategyConfigs:
+  - {fileID: 11400000, guid: d6185154ae90435478f63fb2510d08c1, type: 2}
+  - {fileID: 11400000, guid: e4080731d3fe2af4e889f7e4d399f1d3, type: 2}
+  - {fileID: 11400000, guid: ad0762f6305a5d547afd4f807467e7df, type: 2}
+  - {fileID: 11400000, guid: 2dcf7d16db899724d89eae2c2235cb04, type: 2}
+  - {fileID: 11400000, guid: 00b52882cb0c0564ea8644681e360cca, type: 2}
+  - {fileID: 11400000, guid: d11d164285b18bd4a8c62e32c932199c, type: 2}
+  - {fileID: 11400000, guid: 7db448df7b7449a49836495eb70580e9, type: 2}
+  - {fileID: 11400000, guid: b77a271db6907654c88793667ec20e0f, type: 2}
+  - {fileID: 11400000, guid: 0a98cf8311e0e8b4a827949bd255e9e1, type: 2}
+  - {fileID: 11400000, guid: 526a8995242388e429dac1fcd43318ff, type: 2}
+  - {fileID: 11400000, guid: a6c1681e0482b6540adbd9a7163ae1cb, type: 2}
+  - {fileID: 11400000, guid: 9688c20c22e0be345a26620cff0af23d, type: 2}
+  - {fileID: 11400000, guid: 58e7d8b9b60e7644abe2930ecc8ce427, type: 2}
+  - {fileID: 11400000, guid: 6c08bd89824a6434c98aa60a0f0e40ff, type: 2}
+  - {fileID: 11400000, guid: 333dc725c05adc34b99df510cd0dd507, type: 2}
+  - {fileID: 11400000, guid: 0f89544f9b60ab74cb1361596355cdb9, type: 2}
+  - {fileID: 11400000, guid: 2a76ffcd3894e4249915c46a032a6057, type: 2}
+  - {fileID: 11400000, guid: c24e24c05dbf5c74c861d574b20e074a, type: 2}
+  - {fileID: 11400000, guid: fe9c91faa1df2b244b3e9eaa0b8aea33, type: 2}
+  - {fileID: 11400000, guid: 22bdc87951fd1ce4c9c6fd44b361a159, type: 2}
+  - {fileID: 11400000, guid: 6ed246808d1221a4a9de7e758461597e, type: 2}
+  - {fileID: 11400000, guid: 92e5ebc1593b5534ebdedebe488c4bff, type: 2}
+  - {fileID: 11400000, guid: 4ddeedafd7a2d884cacaa4374db124fe, type: 2}
+  - {fileID: 11400000, guid: 3e0204f3f5bf76a479702ef7538fce6b, type: 2}
+  - {fileID: 11400000, guid: ed08bffb4bec8234d9e985e798c46f1c, type: 2}
+  - {fileID: 11400000, guid: c72abd07c8b2cbc4289ce6716ec2e450, type: 2}
+  - {fileID: 11400000, guid: 3adcc6228bb71244bafdc6c065f85337, type: 2}
+  - {fileID: 11400000, guid: 306d10311fb2dc24bae4f6fda14d98b2, type: 2}
+  - {fileID: 11400000, guid: 3e7b0293360d8bf47970a826252d946c, type: 2}
+  - {fileID: 11400000, guid: b0f084168ab8e974eb173bc21e670bed, type: 2}
   _tunnelPool: {fileID: 1585570490}
   _configurableObstaclePool: {fileID: 398699135}
   _enemyPool: {fileID: 2063824654}

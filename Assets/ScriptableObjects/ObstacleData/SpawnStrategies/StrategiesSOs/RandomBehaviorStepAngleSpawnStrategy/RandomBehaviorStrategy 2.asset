@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e878542bcb6b3241af8a800cd9da252, type: 3}
+  m_Name: RandomBehaviorStrategy 2
+  m_EditorClassIdentifier: Assembly-CSharp::RandomBehaviorStepAngleSpawnConfigSO
+  obstacleName: 3
+  begin:
+    angle: 0
+    radius: 0.5
+    zPosition: 0
+  end:
+    angle: 0
+    radius: 0.5
+    zPosition: 400
+  radius: 7
+  angleStep: 45
+  numberOfObstacle: 15
+  behaviors: {fileID: 11400000, guid: 69613c816f8bc2642a83ba6d9861a5d1, type: 2}
+  minBehaviorCount: 1
+  maxBehaviorCount: 4
