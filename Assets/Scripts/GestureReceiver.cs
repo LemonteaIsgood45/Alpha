@@ -13,6 +13,7 @@ public class GestureReceiver : MonoBehaviour
         public int move_x;
         public int move_y;
         public bool shooting;
+        public bool open_settings;
         public float aim_x;
         public float aim_y;
     }
@@ -28,6 +29,7 @@ public class GestureReceiver : MonoBehaviour
     public float AimY { get; private set; }
     public bool Connected { get; private set; }
     public void ResetConnection() { Connected = false; }
+    public bool OpenSettings { get; private set; }
 
     UdpClient client;
     Thread thread;
@@ -78,6 +80,7 @@ public class GestureReceiver : MonoBehaviour
             MoveX = p.move_x;
             MoveY = p.move_y;
             Shooting = p.shooting;
+            OpenSettings = p.open_settings;
             AimX = p.aim_x;
             AimY = p.aim_y;
             lastReceive = Time.time;
@@ -87,6 +90,7 @@ public class GestureReceiver : MonoBehaviour
         {
             MoveX = MoveY = 0;
             Shooting = false;
+            OpenSettings = false;
         }
     }
 

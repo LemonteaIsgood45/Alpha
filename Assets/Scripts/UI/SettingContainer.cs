@@ -38,6 +38,25 @@ public class SettingContainer : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!_isEnable)
+        {
+            if (GameManager.instance.isHandGestureMode)
+            {
+                var g = GestureReceiver.Instance;
+                Debug.Log(g.OpenSettings);
+                if (g.OpenSettings)
+                {
+                    FadeInAndEnable();
+                    Time.timeScale = 0f;
+                    _isEnable = !_isEnable;
+                    UpdateManager();
+                }
+            }
+        }
+    }
+
     private void OnSetting()
     {
         if (_isEnable)

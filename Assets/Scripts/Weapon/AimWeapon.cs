@@ -123,7 +123,6 @@ public class AimWeapon : MonoBehaviour, IWeapon
         if (!GameManager.instance.IsSettingUIOn && !_isPlayerDead && playerHealthData.currentHealth > 0)
         {
             Time.timeScale = 1f;
-            Debug.Log("TimeScale = 1 here");
         }
         ResetRotation();
         UpdateCursorState();
