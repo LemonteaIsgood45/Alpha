@@ -65,7 +65,6 @@ public class AimWeapon : MonoBehaviour, IWeapon
 
     private void OnCancelActive(InputValue value)
     {
-        Debug.Log("OnCancelActive: Right mouse was clicked");
         _isActive = false;
         _activeEventChannel.RaiseEvent(false);
     }
@@ -76,6 +75,14 @@ public class AimWeapon : MonoBehaviour, IWeapon
         {
             HandleShooting();
             _currentCoolDown = _coolDown;
+        }
+    }
+
+    private void OnActivateGun(InputValue value)
+    {
+        if (!_isActive && !GameManager.instance.IsSettingUIOn)
+        {
+            _activeEventChannel.RaiseEvent(true);
         }
     }
 
