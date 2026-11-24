@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BasicProjectile : MonoBehaviour
+public class BasicProjectile : Projectile
 {
     [SerializeField] private GameObjectEventChannelSO _gameObjectChannel;
     [SerializeField] private Vector3EventChannelSO _explosionVector3EventChannel;
@@ -93,5 +93,15 @@ public class BasicProjectile : MonoBehaviour
         {
             Debug.LogWarning($"Basic projectile don't have explosion event channel");
         }
+    }
+
+    public override void Initialize(ProjectileData data)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public override void OnStart()
+    {
+        throw new System.NotImplementedException();
     }
 }
