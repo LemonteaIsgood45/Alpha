@@ -7,7 +7,6 @@ public class ScoreSummery : MonoBehaviour
     [SerializeField] private TMP_Text baseScore;
     [SerializeField] private TMP_Text coinScore;
     [SerializeField] private TMP_Text _enemyKilledScore;
-    [SerializeField] private TMP_Text _bonusScore;
     [SerializeField] private int digitCount = 7;
 
     private string formatString = "D";
@@ -39,11 +38,6 @@ public class ScoreSummery : MonoBehaviour
         if (_enemyKilledScore != null)
         {
             _enemyKilledScore.text = ((int)breakdown.enemyScore).ToString(formatString);
-        }
-
-        if (_bonusScore != null)
-        {
-            _enemyKilledScore.text = ((int)breakdown.bonusScore).ToString(formatString);
         }
     }
 }
